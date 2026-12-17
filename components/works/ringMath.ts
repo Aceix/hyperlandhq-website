@@ -91,13 +91,12 @@ export class SoftSpring {
 }
 
 /**
- * Scroll position (in prints) to ring position. The ring dwells on each print
- * for the outer fifth of a step either side, so most scroll positions show one
- * squarely.
+ * Scroll position (in prints) to ring position. The ring dwells briefly on each
+ * print, but follows the scroll closely enough in between to feel attached to it.
  */
 export const detent = (raw: number) => {
   const i = Math.floor(raw);
-  return i + smoothstep((raw - i - 0.2) / 0.6);
+  return i + smoothstep((raw - i - 0.08) / 0.84);
 };
 
 /** Is (x, y) inside the polygon given as [x0, y0, x1, y1, ...]? */

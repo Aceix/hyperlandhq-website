@@ -140,6 +140,10 @@ click follow the link at once instead of opening the project view ("Your product
 - `ringEngine.ts` owns motion and drawing. It loads only near the section and draws only while
   something moves. Keep it that way: at rest it must schedule no frames.
 - `WorksGrid.tsx` is the plain version: prerendered HTML, reduced motion, no WebGL2.
+- The stage is `100dvh`, but the canvas is `100lvh` and the section's height and scroll travel
+  use `lvh`/`svh`. Phone toolbars must never resize the canvas, change the section's height or
+  turn the ring.
+- On touch, never start a drag from a vertical swipe; ending one moves the page.
 - An `overflow: hidden` on any ancestor breaks the pinning. Use `overflow-x-clip`.
 - Custom variants: `wide:` (wider than tall) and `short:` (phones held sideways).
 

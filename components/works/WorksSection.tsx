@@ -67,6 +67,8 @@ const WorksRing: React.FC<{ onUnavailable: () => void }> = ({ onUnavailable }) =
   const track = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const slot = useRef<HTMLDivElement>(null);
+  const travel = useRef<HTMLDivElement>(null);
+  const stable = useRef<HTMLDivElement>(null);
   const back = useRef<HTMLButtonElement>(null);
   const title = useRef<HTMLButtonElement>(null);
   const engine = useRef<RingEngine | null>(null);
@@ -82,17 +84,32 @@ const WorksRing: React.FC<{ onUnavailable: () => void }> = ({ onUnavailable }) =
   const frontRef = useRef(0);
   const openedRef = useRef<{ scroll: number } | null>(null);
 
-  /** Page scroll at which the section pins, and how far it stays pinned. */
+  /** Where our own smooth scroll is heading; until it lands, scrolling does not turn the ring. */
+  const gliding = useRef<number | null>(null);
+
+  /**
+   * Page scroll at which the section pins, and how far it takes to reach the last
+   * print. `range` never depends on the toolbars, so they cannot turn the ring.
+   */
   const measure = useCallback(() => {
-    const el = track.current!;
-    const start = el.getBoundingClientRect().top + window.scrollY;
-    return { start, range: Math.max(1, el.offsetHeight - stage.current!.offsetHeight) };
+    const start = track.current!.getBoundingClientRect().top + window.scrollY;
+    const range = Math.max(1, travel.current!.offsetHeight);
+    const pinned = window.scrollY > start - 1 && window.scrollY < start + range + 1;
+    return { start, range, pinned };
   }, []);
 
+  /** Returns the scroll position it is going to. */
   const scrollToPrint = useCallback(
     (index: number) => {
-      const { start, range } = measure();
-      window.scrollTo({ top: start + (range * index) / LAST, behavior: "instant" });
+      const { start, range, pinned } = measure();
+      const top = Math.round(start + (range * index) / LAST);
+      // While pinned the move is invisible. Otherwise the page really travels, so glide.
+      if (pinned) window.scrollTo({ top, behavior: "instant" });
+      else {
+        gliding.current = top;
+        window.scrollTo({ top, behavior: "smooth" });
+      }
+      return top;
     },
     [measure],
   );
@@ -114,8 +131,7 @@ const WorksRing: React.FC<{ onUnavailable: () => void }> = ({ onUnavailable }) =
         navigateRef.current(link.to);
         return;
       }
-      scrollToPrint(index);
-      openedRef.current = { scroll: window.scrollY };
+      openedRef.current = { scroll: scrollToPrint(index) };
       setShown(index);
       setOpened(index);
       frontRef.current = index;
@@ -142,9 +158,26 @@ const WorksRing: React.FC<{ onUnavailable: () => void }> = ({ onUnavailable }) =
   useEffect(() => {
     let frame = 0;
     let idle = 0;
+    let touching = false;
+    const settle = () => {
+      clearTimeout(idle);
+      // A resting finger is not the end of a scroll; settling then would turn the
+      // ring away and back under it.
+      if (touching) return;
+      idle = window.setTimeout(() => {
+        if (!engine.current || openedRef.current) return;
+        const { start, range } = measure();
+        const raw = Math.min(1, Math.max(0, (window.scrollY - start) / range)) * LAST;
+        engine.current.setTarget(Math.round(raw));
+      }, 140);
+    };
     const update = () => {
       frame = 0;
       if (!engine.current) return;
+      if (gliding.current !== null) {
+        if (Math.abs(window.scrollY - gliding.current) > 2) return;
+        gliding.current = null;
+      }
       if (openedRef.current) {
         if (Math.abs(window.scrollY - openedRef.current.scroll) < CLOSE_AFTER_PX) return;
         close(false);
@@ -152,17 +185,36 @@ const WorksRing: React.FC<{ onUnavailable: () => void }> = ({ onUnavailable }) =
       const { start, range } = measure();
       const raw = Math.min(1, Math.max(0, (window.scrollY - start) / range)) * LAST;
       engine.current.setTarget(detent(raw));
-      clearTimeout(idle);
-      idle = window.setTimeout(() => engine.current?.setTarget(Math.round(raw)), 140);
+      settle();
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
+    const takeOver = () => {
+      gliding.current = null; // the visitor's own scroll always wins
+    };
+    const onTouchStart = () => {
+      touching = true;
+      takeOver();
+      clearTimeout(idle);
+    };
+    const onTouchEnd = (e: TouchEvent) => {
+      touching = e.touches.length > 0;
+      if (measure().pinned) settle();
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("wheel", takeOver, { passive: true });
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchend", onTouchEnd, { passive: true });
+    window.addEventListener("touchcancel", onTouchEnd, { passive: true });
     return () => {
       cancelAnimationFrame(frame);
       clearTimeout(idle);
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("wheel", takeOver);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchend", onTouchEnd);
+      window.removeEventListener("touchcancel", onTouchEnd);
     };
   }, [close, measure]);
 
@@ -171,7 +223,9 @@ const WorksRing: React.FC<{ onUnavailable: () => void }> = ({ onUnavailable }) =
     const host = stage.current!;
     // Made here, not in JSX: a destroyed WebGL context cannot be revived on the same canvas.
     const canvas = document.createElement("canvas");
-    canvas.className = "absolute inset-0 w-full h-full touch-pan-y select-none";
+    // As tall as the screen ever gets, so sliding toolbars reveal more of it
+    // instead of resizing it.
+    canvas.className = "absolute top-0 left-0 w-full h-lvh touch-pan-y select-none";
     canvas.setAttribute("aria-hidden", "true");
     let cancelled = false;
     let visible = false;
@@ -183,6 +237,7 @@ const WorksRing: React.FC<{ onUnavailable: () => void }> = ({ onUnavailable }) =
         host.prepend(canvas);
         engine.current = createRing(canvas, {
           works,
+          getHeights: () => ({ visible: host.clientHeight, stable: stable.current!.offsetHeight }),
           getSlot: () => {
             const box = slot.current!.getBoundingClientRect();
             const origin = host.getBoundingClientRect();
@@ -244,11 +299,9 @@ const WorksRing: React.FC<{ onUnavailable: () => void }> = ({ onUnavailable }) =
     const onResize = () => {
       if (window.innerWidth === width) return; // phone toolbars change height only
       width = window.innerWidth;
-      const { start, range } = measure();
-      const inside = window.scrollY > start - 1 && window.scrollY < start + range + 1;
-      if (!inside) return;
-      scrollToPrint(frontRef.current);
-      if (openedRef.current) openedRef.current.scroll = window.scrollY;
+      if (!measure().pinned) return;
+      const top = scrollToPrint(frontRef.current);
+      if (openedRef.current) openedRef.current.scroll = top;
     };
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
@@ -263,8 +316,7 @@ const WorksRing: React.FC<{ onUnavailable: () => void }> = ({ onUnavailable }) =
       }
       if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
       if (openedRef.current || (e.target as HTMLElement).closest?.("input, textarea, select")) return;
-      const { start, range } = measure();
-      if (window.scrollY < start - 1 || window.scrollY > start + range + 1) return; // only while pinned
+      if (!measure().pinned) return;
       e.preventDefault();
       turnTo(frontRef.current + (e.key === "ArrowRight" ? 1 : -1));
     };
@@ -289,11 +341,16 @@ const WorksRing: React.FC<{ onUnavailable: () => void }> = ({ onUnavailable }) =
       ref={track}
       id="works"
       className="relative bg-ground-warm [--step:40svh] md:[--step:50svh]"
-      style={{ height: `calc(100svh + ${LAST} * var(--step))` }}
+      // Tallest viewport plus the travel, so the section's own height never changes
+      // with the toolbars and nothing below it shifts.
+      style={{ height: `calc(100lvh + ${LAST} * var(--step))` }}
     >
+      {/* Rulers: CSS lengths the script needs in px. */}
+      <div ref={travel} className="absolute top-0 w-px invisible" style={{ height: `calc(${LAST} * var(--step))` }} />
+      <div ref={stable} className="absolute top-0 w-px h-svh invisible" />
       <div
         ref={stage}
-        className={`sticky top-0 h-svh overflow-hidden [&>canvas]:transition-opacity [&>canvas]:duration-500 ${ready ? "" : "[&>canvas]:opacity-0"}`}
+        className={`sticky top-0 h-dvh overflow-hidden [&>canvas]:transition-opacity [&>canvas]:duration-500 ${ready ? "" : "[&>canvas]:opacity-0"}`}
       >
         {/* The canvas is inserted here. Everything below sits on top of it. */}
         <div className={`absolute inset-x-0 top-20 md:top-24 short:top-20 pointer-events-none ${chrome}`}>

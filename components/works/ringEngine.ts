@@ -19,6 +19,12 @@ export interface Box {
 
 export interface RingOptions {
   works: Work[];
+  /**
+   * `visible` is how much of the canvas shows right now; on phones it changes as
+   * the browser's toolbars slide. `stable` is its smallest value, which sizes the
+   * ring, so toolbars never rescale it.
+   */
+  getHeights: () => { visible: number; stable: number };
   /** Where an opened print must fit, relative to the canvas. */
   getSlot: () => Box;
   /** The print facing the viewer changed. */
@@ -248,11 +254,24 @@ export const createRing = (canvas: HTMLCanvasElement, options: RingOptions): Rin
   let dots = new Float32Array(0); // rail positions
   let dotData = new Float32Array(0); // x, lean
 
+  let visibleHeight = 0;
+
+  /** Centre the hanging prints between the heading (or navbar) and the controls. */
+  const placeRail = () => {
+    visibleHeight = options.getHeights().visible;
+    const tallest = Math.max(...prints.map((print) => print.height));
+    const top = W / visibleHeight <= 1.05 ? 150 : 64 + 34 * U;
+    const bottom = visibleHeight - (visibleHeight <= 520 ? 64 : 88);
+    middle = (top + bottom) / 2 - H / 2;
+    railY = Math.max(top, (top + bottom - tallest) / 2) - H / 2;
+  };
+
   const layout = () => {
-    const tall = W / H <= 1.05;
+    const { stable } = options.getHeights();
+    const tall = W / stable <= 1.05;
     S = tall
-      ? Math.min((0.5 * H) / HANG, W / 540)
-      : Math.min(W / 1180, (0.66 * H) / HANG);
+      ? Math.min((0.5 * stable) / HANG, W / 540)
+      : Math.min(W / 1180, (0.66 * stable) / HANG);
     U = Math.max(S, 0.68);
     hang = HANG * S;
     lens = H / 2 / LENS;
@@ -277,13 +296,7 @@ export const createRing = (canvas: HTMLCanvasElement, options: RingOptions): Rin
       const steps = Math.max(1, Math.round((next - print.center) / (16 * U)));
       for (let s = 0; s < steps; s++) positions.push(print.center + ((next - print.center) * s) / steps);
     });
-
-    // Centre the hanging prints between the heading (or navbar) and the controls.
-    const tallest = Math.max(...prints.map((print) => print.height));
-    const top = tall ? 150 : 64 + 34 * U;
-    const bottom = H - (H <= 520 ? 64 : 88);
-    middle = (top + bottom) / 2 - H / 2;
-    railY = Math.max(top, (top + bottom - tallest) / 2) - H / 2;
+    placeRail();
     dots = new Float32Array(positions);
     dotData = new Float32Array(positions.length * 2);
     gl.bindBuffer(gl.ARRAY_BUFFER, railBuffer);
@@ -678,6 +691,12 @@ export const createRing = (canvas: HTMLCanvasElement, options: RingOptions): Rin
     const dy = e.clientY - pressed.y;
     if (!pressed.moved) {
       if (Math.hypot(dx, dy) < 6) return;
+      // A vertical swipe is the page scrolling. Let go of it completely: treating
+      // it as a drag would end in onSettle and yank the page to a print.
+      if (pressed.touch && Math.abs(dx) <= Math.abs(dy)) {
+        pressed = null;
+        return;
+      }
       pressed.moved = true;
       drag = pressed;
       canvas.setPointerCapture(e.pointerId);
@@ -699,13 +718,17 @@ export const createRing = (canvas: HTMLCanvasElement, options: RingOptions): Rin
     const was = pressed;
     pressed = drag = null;
     canvas.style.cursor = "grab";
-    if (was.moved) {
+    if (e.type === "pointercancel") {
+      // The browser took the gesture over, so the page's scroll decides again.
+      target = clamp(Math.round(target), 0, count - 1);
+      wake();
+    } else if (was.moved) {
       const first = was.samples[0];
       const end = was.samples[was.samples.length - 1];
       const recent = first && end && e.timeStamp - end.t < 80 && end.t > first.t;
       const speed = recent ? ((end.x - first.x) / (end.t - first.t)) * 1000 : 0;
       settle(Math.round(target + (Math.abs(speed) > 0.4 ? speed * 0.3 : 0)));
-    } else if (e.type === "pointerup") {
+    } else {
       if (opened !== null) options.onDismiss();
       else {
         const index = hit(...local(e));
@@ -759,6 +782,15 @@ export const createRing = (canvas: HTMLCanvasElement, options: RingOptions): Rin
     const w = canvas.clientWidth;
     const h = canvas.clientHeight;
     if (!w || !h) return;
+    if (w === W && h === H) {
+      // Only the visible part changed (a phone toolbar). The canvas keeps its size;
+      // the ring glides to its new centre.
+      if (options.getHeights().visible !== visibleHeight) {
+        placeRail();
+        wake();
+      }
+      return;
+    }
     const ratio = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.round(w * ratio);
     canvas.height = Math.round(h * ratio);
@@ -775,6 +807,7 @@ export const createRing = (canvas: HTMLCanvasElement, options: RingOptions): Rin
     wake();
   });
   resize.observe(canvas);
+  if (canvas.parentElement) resize.observe(canvas.parentElement);
 
   // --- Public API ----------------------------------------------------------
   const nearestFirst = (index: number) => {
