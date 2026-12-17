@@ -1,66 +1,87 @@
-import React, { useState } from "react";
-import { ArrowRight, ChevronRight, Plus, Minus, Sparkles, Layout, Box, Code } from "lucide-react";
+import React from "react";
+import { ArrowRight, Minus, Plus } from "lucide-react";
 import { Link } from "react-router-dom";
-import { Button } from "../components/Button";
+import { DecodeText } from "../components/DecodeText";
 import { ScrollRevealText } from "../components/ScrollRevealText";
 import { SEO, SITE_URL } from "../components/SEO";
+import { ServiceArt, type ServiceArtName } from "../components/ServiceArt";
+import { WorkLink } from "../components/works/WorkLink";
 import { WorksSection } from "../components/works/WorksSection";
+import { bookingLink, SITE_DESCRIPTION } from "../data/site";
 
 const Home: React.FC = () => {
-  const [activeFaq, setActiveFaq] = useState<number | null>(null);
+  const marquee = ["PRODUCT STUDIO", "SOFTWARE CONSULTANCY", "BUILT TO SCALE"];
 
-  const services = [
+  const services: { number: string; category: string; title: string; description: string; art: ServiceArtName }[] = [
     {
       number: "01",
-      category: "BRAND",
-      title: "Brand & Visual Systems",
+      category: "PRODUCT & BRAND",
+      title: "MVP, Brand Systems & Product Design",
       description:
-        "Building clear, consistent visual identities and design systems that scale across products and reflect the purpose behind the work.",
-      icon: <Sparkles size={24} className="text-ink" />,
+        "Go from rough concept to market-ready product without overbuilding. We define the core user journey, prototype quickly, and pair intuitive interfaces with a cohesive visual identity, so your product looks credible from day one.",
+      art: "product",
     },
     {
       number: "02",
-      category: "WEB",
-      title: "Web & Mobile Applications",
-      description: "Creating seamless, intuitive digital products that solve real problems for users and businesses.",
-      icon: <Layout size={24} className="text-ink" />,
+      category: "ENGINEERING",
+      title: "Custom Web & Mobile Development",
+      description:
+        "Full-stack software development built for speed and longevity. We write clean, maintainable code for SaaS platforms, internal tools, and customer-facing web and mobile apps.",
+      art: "engineering",
     },
     {
       number: "03",
-      category: "PRODUCT",
-      title: "MVP & Product Design",
-      description: "Rapidly prototyping and launching core product features for market testing.",
-      icon: <Box size={24} className="text-ink" />,
+      category: "CLOUD & SECURITY",
+      title: "Cloud Infrastructure & Cybersecurity",
+      description:
+        "Rock-solid cloud setup and DevOps pipelines with security built in from the start—so your product stays reliable and your customers' data stays protected as traffic grows.",
+      art: "cloud",
     },
     {
       number: "04",
-      category: "DEV",
-      title: "Cloud Infrastructure & DevOps",
+      category: "CONSULTANCY",
+      title: "Software Consultancy & Technical Strategy",
       description:
-        "Building reliable, scalable cloud infrastructure and DevOps pipelines that keep your products running smoothly.",
-      icon: <Code size={24} className="text-ink" />,
+        "Unbiased technical advisory for founders and leadership teams. We audit existing codebases, plan scalable architectures, guide build-vs.-buy decisions, and help you hire or unblock your engineering team.",
+      art: "consultancy",
+    },
+  ];
+
+  const founders = [
+    {
+      name: "Kwesi",
+      image: "/images/kwesi.jpeg",
+      role: "Engineering & Software Consultancy",
+      bio: "With 8+ years in software engineering and 10+ products shipped, Kwesi works directly with founders, CTOs, and business leaders to turn product goals into resilient technical roadmaps and clean production code.",
+    },
+    {
+      name: "Pearl",
+      image: "/images/pearl-pic.jpg",
+      role: "Creative Direction & Product Design",
+      bio: "Pearl leads visual identity and product design at HyperlandHQ. Blending art direction with practical usability, she ensures every product feels human, cohesive, and unmistakable in a crowded market.",
     },
   ];
 
   const faqs = [
     {
-      question: "What do you provide?",
+      question: "What services does HyperlandHQ provide?",
       answer:
-        "We provide end-to-end product design and development services, including brand strategy, UI/UX design, web and mobile development, and product infrastructure.",
+        "We operate as both a product studio and a software consultancy. You can partner with us for end-to-end product design and custom software development (web, mobile, and SaaS), or engage us for technical consulting—including architecture reviews, product roadmapping, and cloud infrastructure setup.",
     },
     {
-      question: "Do you work with startups?",
+      question: "Do you work with early-stage startups or established companies?",
       answer:
-        "Yes, we love working with startups. We provide a flexible and fast-paced environment to help you move quickly and build things the right way.",
+        "Both. We help early-stage founders scope and launch lean MVPs quickly, and we advise established teams looking to modernize legacy software, fix performance bottlenecks, or scale new digital products.",
     },
     {
-      question: "Is your pricing transparent?",
+      question: "How does your pricing work?",
       answer:
-        "Absolutely. We provide clear, upfront pricing based on the scope of your project. No hidden fees, no surprises.",
+        "Completely transparently. Depending on your needs, we work on fixed-scope project milestones (ideal for MVPs and redesigns) or monthly retainers for ongoing software consultancy and product engineering—always agreed upon upfront with no hidden fees.",
     },
     {
-      question: "What about after sales?",
-      answer: "We offer ongoing support and maintenance to ensure your product continues to perform at its best.",
+      question: "What happens after our product launches?",
+      answer:
+        "We don't disappear at handoff. Every build includes documentation, team onboarding, and post-launch support options—ranging from on-call maintenance and cloud monitoring to ongoing feature development as your user base grows.",
     },
   ];
 
@@ -70,8 +91,8 @@ const Home: React.FC = () => {
       "@type": "Organization",
       name: "HyperlandHQ",
       url: SITE_URL,
-      description:
-        "HyperlandHQ is a product-focused software studio that designs, builds, and scales web and mobile products for startups in productivity, legal tech, and commerce.",
+      logo: `${SITE_URL}/images/icons/icon-512.png`,
+      description: SITE_DESCRIPTION,
       email: "support@hyperlandhq.com",
       sameAs: [
         "https://twitter.com/hyperlandhq",
@@ -90,8 +111,8 @@ const Home: React.FC = () => {
   return (
     <div className="bg-ground">
       <SEO
-        title="HyperlandHQ | Product Design & Development Studio"
-        description="HyperlandHQ is a product-focused software studio that designs, builds, and scales web and mobile products for startups in productivity, legal tech, and commerce."
+        title="HyperlandHQ | Software Product Studio & Technical Consultancy"
+        description={SITE_DESCRIPTION}
         path="/"
         jsonLd={jsonLd}
       />
@@ -99,82 +120,107 @@ const Home: React.FC = () => {
       <section className="bg-ground-warm pt-32 pb-20 md:pt-40 md:pb-28 px-1.5">
         <div className="max-w-165 mx-auto px-5 flex flex-col items-center text-center gap-5 reveal">
           <h1 className="text-[34px] md:text-[52px] font-medium leading-[1.1] tracking-[-0.03em] text-ink text-balance">
-            Design, develop and scale <span className="md:block">products built properly</span>
+            <DecodeText text="We build standout software products—and help you ship yours." />
           </h1>
           <p className="text-[15px] md:text-base leading-[1.7] text-ink-soft max-w-150">
-            HyperlandHQ is a product-focused studio creating tools that matter. We understand the friction in
-            productivity, business, and legal tech, then solve it with precision.
+            HyperlandHQ is a product-focused studio and software consultancy. From launching our own tools in legal
+            tech, commerce, and productivity to advising and engineering custom software for growing teams, we turn
+            complex ideas into fast, reliable products people actually use.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center gap-3 mt-2">
-            <Link
-              to="/contact"
+            <WorkLink
+              link={bookingLink}
               className="inline-flex items-center justify-center bg-inverse text-on-inverse px-5 py-2.5 rounded-lg font-medium hover:bg-inverse-hover transition-colors text-[13px] whitespace-nowrap"
             >
-              Contact us
-            </Link>
+              Book a Consultancy Call
+            </WorkLink>
             <Link
               to="/works"
               className="group inline-flex items-center justify-center gap-2 text-ink px-5 py-2.5 rounded-lg font-medium hover:bg-surface transition-colors text-[13px] whitespace-nowrap"
             >
-              See recent work
+              Explore Our Products
               <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
           </div>
 
-          <p className="text-[13px] leading-6.5 text-ink-soft mt-2 max-w-105">
+          <p className="text-[13px] leading-6.5 text-ink-soft mt-2 text-balance">
             <span className="inline-block w-1.5 h-1.5 rounded-full bg-primary align-middle mr-2" />
-            Trusted by 20+ companies in productivity, legal and commerce
+            Trusted by 20+ teams across legal tech, commerce, health tech, and productivity.
           </p>
         </div>
       </section>
 
       {/* Marquee Section */}
       <section className="py-20 border-y border-line overflow-hidden bg-ground-cool">
-        <div className="flex whitespace-nowrap animate-marquee">
-          {[...Array(10)].map((_, i) => (
-            <div key={i} className="flex items-center space-x-12 px-6">
-              <span className="text-6xl md:text-8xl font-black text-line-strong dark:text-ink-faint">ENGINEERING PRECISION</span>
-              <span className="text-6xl md:text-8xl font-black text-line-strong dark:text-ink-faint">TECHNICAL ACCURACY</span>
+        {/* Two identical halves, each wider than the screen, so the loop has no seam. */}
+        <div className="flex w-max whitespace-nowrap animate-marquee [animation-duration:90s]! motion-reduce:animate-none!">
+          {[...Array(4)].map((_, copy) => (
+            <div key={copy} className="flex shrink-0" aria-hidden={copy > 0}>
+              {marquee.map((phrase) => (
+                <span
+                  key={phrase}
+                  className="text-6xl md:text-8xl font-black text-line-strong dark:text-ink-faint after:content-['•'] after:mx-6 md:after:mx-10"
+                >
+                  {phrase}
+                </span>
+              ))}
             </div>
           ))}
         </div>
       </section>
 
       {/* Statement Section */}
-      <section className="bg-ground-warm px-6 pt-28 pb-28 md:pt-40 md:pb-40">
+      <section className="bg-ground-warm px-6 pt-28 pb-28 md:pt-40 md:pb-40 border-b border-line-strong dark:border-line">
         <ScrollRevealText
-          className="max-w-145 mx-auto text-center text-2xl md:text-[32px] font-medium leading-tight tracking-[-0.02em]"
-          text="Most products don't fail on features. They fail on foundations. Rushed builds mean slower releases, mounting bugs, and users who quietly leave — not because your idea lacks value, but because the product can't carry it yet. We can help."
+          className="max-w-145 mx-auto text-center"
+          blocks={[
+            {
+              as: "h2",
+              className: "mb-8 text-balance text-2xl md:text-[32px] font-medium leading-tight tracking-[-0.02em]",
+              text: "Great ideas stall when the software can't keep up.",
+            },
+            {
+              className: "mb-5 text-[15px] md:text-base leading-[1.7]",
+              color: "--color-ink-body",
+              text: "Too many teams get stuck between agencies that only care about mockups and developers who ship brittle code. The result? Slow releases, costly rebuilds, and frustrated users who quietly churn.",
+            },
+            {
+              className: "text-[15px] md:text-base leading-[1.7]",
+              color: "--color-ink-body",
+              text: "We've been there ourselves. We build and run our own software products, so our advice comes from what we've shipped, broken, fixed, and kept alive. Whether you need a hands-on engineering partner to build your MVP or senior software consultancy to untangle your architecture, we bring real-world product judgment to every decision.",
+            },
+          ]}
         />
       </section>
 
       <WorksSection />
 
       {/* Services Grid Section */}
-      <section className="py-32 px-6 bg-ground-cool" id="services">
+      <section className="py-32 px-6 bg-ground-cool border-t border-line-strong dark:border-line" id="services">
         <div className="max-w-7xl mx-auto">
           <div className="mb-24 reveal">
-            <span className="text-[10px] font-bold text-[#E25C3D] dark:text-[#F08A70] uppercase tracking-[0.3em] mb-4 block">
-              CAPABILITIES
+            <span className="text-[10px] font-bold text-primary dark:text-green-500 uppercase tracking-[0.3em] mb-4 block">
+              SERVICES &amp; CAPABILITIES
             </span>
             <h2 className="text-5xl md:text-6xl font-bold text-ink tracking-tight max-w-4xl">
-              Strategy, design, and code all under one roof.
+              Product execution and software consultancy, under one roof.
             </h2>
+            <p className="mt-6 text-base leading-[1.7] text-ink-soft max-w-xl">
+              Hire us to build your product end-to-end, or bring us in as your technical advisors to guide your team.
+            </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {services.map((service, i) => (
               <div
-                key={i}
-                className={`p-12 bg-surface flex flex-col justify-between min-h-100 rounded-lg reveal stagger-${(i % 4) + 1}`}
+                key={service.number}
+                className={`group bg-surface flex flex-col rounded-lg overflow-hidden reveal stagger-${(i % 4) + 1}`}
               >
-                <div>
-                  <div className="mb-12">{service.icon}</div>
-                  <h3 className="text-xl font-bold text-ink mb-6">{service.title}</h3>
-                  <p className="text-ink-soft text-sm leading-relaxed">{service.description}</p>
-                </div>
-                <div className="mt-auto pt-12">
-                  <span className="text-[10px] font-bold text-ink-muted uppercase tracking-[0.2em]">
+                <ServiceArt name={service.art} />
+                <div className="flex-1 flex flex-col p-8">
+                  <h3 className="text-xl font-bold text-ink leading-snug mb-4">{service.title}</h3>
+                  <p className="text-ink-soft text-sm leading-relaxed mb-10">{service.description}</p>
+                  <span className="mt-auto text-[10px] font-bold text-ink-muted uppercase tracking-[0.2em]">
                     {service.number} / {service.category}
                   </span>
                 </div>
@@ -184,80 +230,59 @@ const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* Approach Section */}
+      {/* Who We Are Section */}
       <section className="py-32 px-6 border-t border-line bg-ground-cool">
         <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-32 gap-6">
-            <h2 className="text-5xl font-bold text-ink tracking-tight">Our approach</h2>
-            <Link
-              to="/about"
-              className="px-6 py-3 bg-[#F0F0F0] dark:bg-surface-muted text-ink rounded-lg text-sm font-medium hover:bg-surface-strong transition-colors"
-            >
-              The people behind HyperlandHQ
-            </Link>
+          <div className="mb-20">
+            <span className="text-[10px] font-bold text-ink-soft uppercase tracking-[0.3em] mb-4 block">WHO WE ARE</span>
+            <h2 className="text-4xl md:text-5xl font-bold text-ink tracking-tight max-w-2xl text-balance">
+              Builders first. Advisors because we've done the work.
+            </h2>
           </div>
 
-          <div className="space-y-16 mb-40">
-            {/* Row 1: OUR BELIEFS */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start border-t border-line pt-10">
-              <div className="lg:col-span-4 text-[11px] font-bold text-ink-soft uppercase tracking-[0.2em] font-mono">
-                WHO WE ARE
-              </div>
-              <div className="lg:col-span-8 text-2xl font-bold text-ink leading-snug">
-                We believe that the best products are built at the intersection of rigorous engineering and intuitive
-                human design.
-              </div>
-            </div>
-
-            {/* Row 2: A SIMPLE PHILOSOPHY */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start border-t border-line pt-10">
-              <div className="lg:col-span-4 text-[11px] font-bold text-ink-soft uppercase tracking-[0.2em] font-mono leading-relaxed">
-                A SIMPLE PHILOSOPHY:
-                <br />
-                ENGINEERING PRECISION
-              </div>
-              <div className="lg:col-span-8 text-xl text-ink-body leading-relaxed">
-                We avoid the arbitrary. Every line of code and every design decision is measured against its impact on
-                performance and user clarity. At HyperlandHQ, we don't just build features; we build technical
-                foundations that scale as fast as your ambition.
-              </div>
-            </div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start border-t border-line pt-10 mb-24">
+            <h3 className="lg:col-span-4 text-2xl font-bold text-ink leading-snug">Why teams work with us</h3>
+            <p className="lg:col-span-8 text-xl text-ink-body leading-relaxed">
+              Most consultancies have never had to keep a product alive after launch. At HyperlandHQ, we live with the
+              software we build. Every architectural choice, interface detail, and roadmap trade-off is measured against
+              two things:{" "}
+              <strong className="font-medium text-ink">
+                does it help the user, and will it hold up as the business grows?
+              </strong>
+            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-            {/* Team Card 1: Kwesi Image */}
-            <div className="relative aspect-4/5 rounded-xl overflow-hidden reveal shadow-none">
-              <img loading="lazy" src="/images/kwesi.jpeg" alt="Kwesi" className="w-full h-full object-cover" />
-              <div className="absolute top-10 left-10 text-black text-shadow-md text-shadow-gray-400">
-                <h4 className="text-2xl font-bold mb-1 tracking-tight">Kwesi</h4>
-                <p className="text-black/80 font-light">Co-founder</p>
-              </div>
-            </div>
+            {founders.map((founder) => (
+              <React.Fragment key={founder.name}>
+                <div className="relative aspect-4/5 rounded-xl overflow-hidden reveal">
+                  <img
+                    loading="lazy"
+                    src={founder.image}
+                    alt={`${founder.name}, HyperlandHQ co-founder`}
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute top-10 left-10 text-black text-shadow-md text-shadow-gray-400">
+                    <h3 className="text-2xl font-bold mb-1 tracking-tight">{founder.name}</h3>
+                    <p className="text-black/80 font-light">Co-Founder</p>
+                  </div>
+                </div>
+                <div className="bg-surface p-8 xl:p-10 rounded-xl reveal stagger-1">
+                  <p className="text-[15px] font-medium text-ink leading-snug mb-4">{founder.role}</p>
+                  <p className="text-sm text-ink-soft leading-relaxed">{founder.bio}</p>
+                </div>
+              </React.Fragment>
+            ))}
+          </div>
 
-            {/* Team Card 1: Kwesi Bio */}
-            <div className="bg-surface p-10 rounded-xl flex items-start reveal stagger-1 shadow-none">
-              <p className="text-sm text-ink-soft leading-relaxed font-light">
-                With 8+ years of experience and over 10 projects led, Kwesi has partnered with founders, CTOs, and CXOs
-                to shape strategy and drive results from an engineering standpoint.
-              </p>
-            </div>
-
-            {/* Team Card 2: Pearl Image */}
-            <div className="relative aspect-[4/5] rounded-xl overflow-hidden reveal stagger-2 shadow-none">
-              <img loading="lazy" src="/images/pearl-pic.jpg" alt="Pearl" className="w-full h-full object-cover" />
-              <div className="absolute top-10 left-10 text-black text-shadow-md text-shadow-gray-400">
-                <h4 className="text-2xl font-bold mb-1 tracking-tight">Pearl</h4>
-                <p className="text-black/80 font-light">Co-founder</p>
-              </div>
-            </div>
-
-            {/* Team Card 2: Pearl Bio */}
-            <div className="bg-surface p-10 rounded-xl flex items-start reveal stagger-3 shadow-none">
-              <p className="text-sm text-ink-soft leading-relaxed font-light">
-                Pearl is the heart of HyperlandHQ's creative direction. A true art director, she brings humanity, depth,
-                and vision to every project she touches.
-              </p>
-            </div>
+          <div className="mt-10 flex md:justify-end">
+            <Link
+              to="/about"
+              className="group inline-flex items-center gap-2 py-2 text-[15px] font-medium text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink transition-colors"
+            >
+              See more about us
+              <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </section>
@@ -266,28 +291,24 @@ const Home: React.FC = () => {
       <section className="py-32 px-6 bg-ground-cool">
         <div className="max-w-3xl mx-auto text-center mb-20">
           <h2 className="text-xl font-bold text-ink mb-4">
-            Things founders usually ask before starting working together
+            Common questions before we work together
           </h2>
         </div>
         <div className="max-w-3xl mx-auto space-y-4">
+          {/* Native <details>: answers stay in the HTML for search engines. `name` keeps one open at a time. */}
           {faqs.map((faq, i) => (
-            <div
-              key={i}
-              className={`bg-surface rounded-xl border border-line overflow-hidden reveal stagger-${(i % 4) + 1}`}
+            <details
+              key={faq.question}
+              name="faq"
+              className={`group bg-surface rounded-xl border border-line overflow-hidden reveal stagger-${(i % 4) + 1}`}
             >
-              <button
-                className="w-full px-8 py-6 flex justify-between items-center text-left"
-                onClick={() => setActiveFaq(activeFaq === i ? null : i)}
-              >
-                <span className="text-sm font-bold text-ink">{faq.question}</span>
-                {activeFaq === i ? <Minus size={16} /> : <Plus size={16} />}
-              </button>
-              {activeFaq === i && (
-                <div className="px-8 pb-6 text-sm text-ink-soft leading-relaxed border-t border-line-faint">
-                  {faq.answer}
-                </div>
-              )}
-            </div>
+              <summary className="px-8 py-6 flex justify-between items-center gap-4 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                <h3 className="text-sm font-bold text-ink">{faq.question}</h3>
+                <Plus size={16} className="shrink-0 text-ink group-open:hidden" aria-hidden="true" />
+                <Minus size={16} className="shrink-0 text-ink hidden group-open:block" aria-hidden="true" />
+              </summary>
+              <p className="px-8 py-6 text-sm text-ink-soft leading-relaxed border-t border-line-faint">{faq.answer}</p>
+            </details>
           ))}
         </div>
       </section>
@@ -308,19 +329,28 @@ const Home: React.FC = () => {
             <div className="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-transparent"></div>
 
             <div className="relative z-10 max-w-2xl">
-              <h2 className="text-4xl md:text-5xl font-bold mb-8 leading-tight">
-                Good products don't happen by accident...
+              <h2 className="text-4xl md:text-5xl font-bold mb-8 leading-tight text-balance">
+                Ready to build software that actually holds up?
               </h2>
-              <div className="flex items-start space-x-4 mb-12 border-l-2 border-[#0E9D44] pl-6 py-2">
-                <p className="text-neutral-300 text-lg">They are built by teams that care about every detail.</p>
+              <p className="text-neutral-300 text-lg mb-12 border-l-2 border-primary pl-6 py-2">
+                Whether you're launching a new product from scratch or need an experienced software consultancy in your
+                corner, let's talk through what you're building.
+              </p>
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <WorkLink
+                  link={bookingLink}
+                  className="inline-flex items-center justify-center bg-primary text-white px-7 py-3.5 rounded-lg text-sm font-medium hover:bg-primary-hover transition-colors whitespace-nowrap"
+                >
+                  Book a Discovery Call
+                </WorkLink>
+                <Link
+                  to="/works"
+                  className="group inline-flex items-center justify-center gap-2 text-white px-7 py-3.5 rounded-lg text-sm font-medium hover:bg-white/10 transition-colors whitespace-nowrap"
+                >
+                  See Our Work
+                  <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
+                </Link>
               </div>
-              <Button
-                to="/works"
-                className="bg-[#0E9D44] text-white px-8 py-4 rounded-md font-bold hover:bg-[#0c8a3c] transition-all inline-flex items-center space-x-3"
-              >
-                <span>See our work</span>
-                <ChevronRight size={20} />
-              </Button>
             </div>
           </div>
         </div>

@@ -11,6 +11,10 @@ if (!rootElement) {
   throw new Error("Could not find root element to mount to");
 }
 
+// React renders its own title and meta tags. Left in place, the prerendered set
+// would duplicate them and pin the tab title to the first page visited.
+document.head.querySelectorAll('[data-prerendered]').forEach((tag) => tag.remove());
+
 const root = ReactDOM.createRoot(rootElement);
 root.render(
   <React.StrictMode>

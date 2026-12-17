@@ -9,8 +9,8 @@ const About: React.FC = () => {
   return (
     <div className="bg-ground px-6 pt-24 pb-6 md:pt-32 md:pb-10">
       <SEO
-        title="About Us | HyperlandHQ"
-        description="Meet the team behind HyperlandHQ — a technical product studio helping founders design, build, and scale software with precision."
+        title="About HyperlandHQ | Product Studio & Software Consultancy"
+        description="Meet the team behind HyperlandHQ, a product studio and software consultancy. We build and run our own products and help founders design, build, and scale theirs."
         path="/about"
       />
       {/* Immersive Hero Section */}
@@ -51,7 +51,7 @@ const About: React.FC = () => {
             </div>
             <div className="md:col-span-8 reveal stagger-1">
               <h2 className="text-3xl md:text-[40px] font-medium text-ink leading-[1.2] tracking-tight mb-8 md:mb-12 max-w-2xl">
-                Engineering done with purpose, built with precision and shaped alongside founders redefining their industries.
+                We build and run our own products, and help founders and growing teams build theirs.
               </h2>
 
               <div className="max-w-2xl space-y-8 text-ink-body leading-relaxed font-regular">
@@ -154,15 +154,15 @@ const About: React.FC = () => {
                   loading="lazy"
                   src="/images/kwesi.jpeg"
                   className="w-full h-full object-cover grayscale"
-                  alt="Kwesi, HyperlandHQ co-founder and engineering director"
+                  alt="Kwesi, HyperlandHQ co-founder, engineering and software consultancy"
                 />
               </div>
               <p className="text-ink-soft text-sm leading-relaxed mb-auto">
                 Kwesi plays a hands-on role in every client partnership, working directly with founders, CTOs, and CXOs to shape strategy and drive results. Not only is he an amicable engineering savant; clients see him as a true partner and someone who understands their business, anticipates challenges from a technical standpoint, and delivers impact where it counts.
               </p>
-              <div className="mt-8 pt-6 md:mt-12 md:pt-8 border-t border-line flex justify-between items-center text-[10px] font-bold text-ink uppercase tracking-[0.2em]">
+              <div className="mt-8 pt-6 md:mt-12 md:pt-8 border-t border-line flex justify-between items-center gap-6 text-[10px] font-bold text-ink uppercase tracking-[0.2em]">
                 <span>KWESI</span>
-                <span className="text-ink-muted">CO-FOUNDER & ENGINEERING DIRECTOR</span>
+                <span className="text-ink-muted text-right">CO-FOUNDER, ENGINEERING & SOFTWARE CONSULTANCY</span>
               </div>
             </div>
 
@@ -173,15 +173,15 @@ const About: React.FC = () => {
                   loading="lazy"
                   src="/images/pearl-pic.jpg"
                   className="w-full h-full object-cover grayscale"
-                  alt="Pearl, HyperlandHQ co-founder and design director"
+                  alt="Pearl, HyperlandHQ co-founder, creative direction and product design"
                 />
               </div>
               <p className="text-ink-soft text-sm leading-relaxed mb-auto">
                 Pearl is the design lead at HyperlandHQ. With 5+ years designing across agritech, fintech, EdTech, and HRTech, she brings clarity, depth, and intention to every product she touches. Her work shapes how digital experiences feel, not just how they look. She partners with grounded, purpose-driven teams building products that create real impact in people's lives, from smallholder farmers across Africa to HR teams managing distributed workforces. Known for her ability to go deep, she treats every product as her own, translating complex, messy workflows into experiences that are both intuitive and human.
               </p>
-              <div className="mt-8 pt-6 md:mt-12 md:pt-8 border-t border-line flex justify-between items-center text-[10px] font-bold text-ink uppercase tracking-[0.2em]">
+              <div className="mt-8 pt-6 md:mt-12 md:pt-8 border-t border-line flex justify-between items-center gap-6 text-[10px] font-bold text-ink uppercase tracking-[0.2em]">
                 <span>PEARL</span>
-                <span className="text-ink-muted">CO-FOUNDER & DESIGN DIRECTOR</span>
+                <span className="text-ink-muted text-right">CO-FOUNDER, CREATIVE DIRECTION & PRODUCT DESIGN</span>
               </div>
             </div>
           </div>

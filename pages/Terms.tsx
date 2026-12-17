@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { SEO } from '../components/SEO';
 
 const h2 = 'font-bold text-ink mb-6 uppercase tracking-wider text-sm';
@@ -17,26 +17,6 @@ const paymentChannels = [
 ];
 
 const Terms: React.FC = () => {
-  useEffect(() => {
-    // Scroll reveal observer
-    const observerOptions = {
-      threshold: 0.1,
-      rootMargin: '0px 0px -50px 0px'
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('active');
-        }
-      });
-    }, observerOptions);
-
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <div className="bg-ground px-6 pt-32 pb-24 md:pt-40 md:pb-40">
       <SEO
@@ -45,7 +25,7 @@ const Terms: React.FC = () => {
         path="/terms"
       />
       <div className="max-w-3xl mx-auto">
-        <header className="mb-20 reveal">
+        <header className="mb-20">
           <span className="text-[10px] font-bold text-ink-muted uppercase tracking-[0.4em] block mb-6">
             LEGAL
           </span>
@@ -53,11 +33,11 @@ const Terms: React.FC = () => {
             Terms and Conditions
           </h1>
           <p className="text-ink-soft text-sm uppercase tracking-widest font-bold">
-            Last Updated: October 11, 2026
+            Last Updated: December 17, 2026
           </p>
         </header>
 
-        <div className="space-y-12 text-ink-body leading-relaxed reveal stagger-1">
+        <div className="space-y-12 text-ink-body leading-relaxed">
           <section>
             <p>
               Please read these Terms and Conditions carefully before using any websites, mobile applications, or software services operated under HyperlandHQ.
@@ -70,7 +50,7 @@ const Terms: React.FC = () => {
               These Terms and Conditions ("Terms") constitute a legally binding agreement made between you ("User", "you", or "your") and HyperlandHQ ("Company", "We", "Us", or "Our").
             </p>
             <p className="mb-4">
-              These Terms govern your access to and use of the HyperlandHQ website located at {website}, along with any other software programs, mobile applications, web applications, or IT services operated under HyperlandHQ, including EazySales, Caselify, CaptionHype, and custom software builds (collectively, the "Services").
+              These Terms govern your access to and use of the HyperlandHQ website located at {website}, along with any other software programs, mobile applications, web applications, or IT services operated under HyperlandHQ, including VendorDigit, Caselify, CaptionHype, and custom software builds (collectively, the "Services").
             </p>
             <p>
               By accessing or using our Services, you agree that you have read, understood, and agreed to be bound by all of these Terms. If you do not agree with all of these Terms, you are expressly prohibited from using the Services and must discontinue use immediately.
@@ -102,7 +82,7 @@ const Terms: React.FC = () => {
             </p>
             <h3 className={h3}>3.1 Software-as-a-Service (SaaS) and Mobile Applications</h3>
             <p className="mb-6">
-              Our software products (including EazySales, Caselify, and CaptionHype) are provided on a subscription or feature-limited free access basis. We grant you a non-exclusive, non-transferable, revocable license to access and use the software strictly in accordance with these Terms.
+              Our software products (including VendorDigit, Caselify, and CaptionHype) are provided on a subscription or feature-limited free access basis. We grant you a non-exclusive, non-transferable, revocable license to access and use the software strictly in accordance with these Terms.
             </p>
             <h3 className={h3}>3.2 AI-Powered Features and Content Generation</h3>
             <p className="mb-4">
@@ -118,7 +98,7 @@ const Terms: React.FC = () => {
             </ul>
             <h3 className={h3}>3.3 E-Commerce Storefronts and Merchant Responsibilities</h3>
             <p className="mb-4">
-              For Services (such as EazySales) that enable merchants to host public storefronts and receive order requests:
+              For Services (such as VendorDigit) that enable merchants to host public storefronts and receive order requests:
             </p>
             <ul className="list-disc pl-5 space-y-2 mb-6">
               <li>

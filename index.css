@@ -31,6 +31,11 @@
   --color-inverse: #171717;       /* primary button */
   --color-inverse-hover: #262626;
   --color-on-inverse: #FFFFFF;
+  --color-logo: #113021;          /* wordmark */
+  --color-tint-sage: #E6EFE8;     /* service card drawings */
+  --color-tint-sand: #F3EEE2;
+  --color-tint-mist: #E6EDF3;
+  --color-tint-clay: #F5E9E4;
 
   --font-sans: 'DM Sans', 'Inter', sans-serif;
   --font-serif: 'Instrument Serif', serif;
@@ -85,6 +90,11 @@
   --color-inverse: #FAFAFA;
   --color-inverse-hover: #D4D4D4;
   --color-on-inverse: #171717;
+  --color-logo: #FAFAFA;
+  --color-tint-sage: #14241A;
+  --color-tint-sand: #262117;
+  --color-tint-mist: #15202A;
+  --color-tint-clay: #2A1B16;
 }
 
 body {
@@ -143,6 +153,37 @@ html {
 .stagger-2 { transition-delay: 0.2s; }
 .stagger-3 { transition-delay: 0.3s; }
 .stagger-4 { transition-delay: 0.4s; }
+
+/* Service card drawings (components/ServiceArt.tsx): draw in once with the card, then rest. */
+.art-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.2s cubic-bezier(0.65, 0.04, 0.4, 1) 0.5s;
+}
+
+.art-grow-x,
+.art-grow-y {
+  transform-box: fill-box;
+  transform-origin: left bottom;
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.4s;
+}
+
+.art-grow-x { transform: scaleX(0); }
+.art-grow-y { transform: scaleY(0); }
+
+.reveal.active .art-draw { stroke-dashoffset: 0; }
+.reveal.active :is(.art-grow-x, .art-grow-y) { transform: none; }
+
+.group:hover .art-cursor { animation: blink 1s steps(2, jump-none) infinite; }
+
+@keyframes blink {
+  to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .art-draw, .art-grow-x, .art-grow-y { transition: none; }
+  .group:hover .art-cursor { animation: none; }
+}
 
 .page-enter {
   animation: fadeInBlur 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;

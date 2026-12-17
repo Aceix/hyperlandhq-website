@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { SEO } from '../components/SEO';
 
 const h2 = 'font-bold text-ink mb-6 uppercase tracking-wider text-sm';
@@ -11,7 +11,7 @@ const td = 'py-3 pr-6 align-top';
 const definitions: [string, React.ReactNode][] = [
   ['Account', 'means a unique account created for You to access Our Service or parts of Our Service.'],
   ['Affiliate', 'means an entity that controls, is controlled by, or is under common control with a party, where "control" means ownership of 50% or more of the shares, equity interest, or other securities entitled to vote for election of directors or other managing authority.'],
-  ['Application', 'refers to EazySales, Caselify, CaptionHype, and any other software programs or mobile applications provided under HyperlandHQ.'],
+  ['Application', 'refers to VendorDigit, Caselify, CaptionHype, and any other software programs or mobile applications provided under HyperlandHQ.'],
   ['CCPA / CPRA', 'refers to the California Consumer Privacy Act, as amended by the California Privacy Rights Act.'],
   ['Company', '(referred to as either "the Company", "We", "Us", or "Our" in this Privacy Policy) refers to HyperlandHQ.'],
   ['Cookies', 'are small files placed on Your computer, mobile device, or any other device by a website, containing details of Your browsing history on that website among its many uses.'],
@@ -45,26 +45,6 @@ const californiaRights = [
 ];
 
 const Privacy: React.FC = () => {
-  useEffect(() => {
-    // Scroll reveal observer
-    const observerOptions = {
-      threshold: 0.1,
-      rootMargin: '0px 0px -50px 0px'
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('active');
-        }
-      });
-    }, observerOptions);
-
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <div className="bg-ground px-6 pt-32 pb-24 md:pt-40 md:pb-40">
       <SEO
@@ -73,7 +53,7 @@ const Privacy: React.FC = () => {
         path="/privacy"
       />
       <div className="max-w-3xl mx-auto">
-        <header className="mb-20 reveal">
+        <header className="mb-20">
           <span className="text-[10px] font-bold text-ink-muted uppercase tracking-[0.4em] block mb-6">
             LEGAL
           </span>
@@ -81,11 +61,11 @@ const Privacy: React.FC = () => {
             Privacy Policy
           </h1>
           <p className="text-ink-soft text-sm uppercase tracking-widest font-bold">
-            Last Updated: October 11, 2026
+            Last Updated: December 17, 2026
           </p>
         </header>
 
-        <div className="space-y-12 text-ink-body leading-relaxed reveal stagger-1">
+        <div className="space-y-12 text-ink-body leading-relaxed">
           <section className="space-y-4">
             <p>
               This Privacy Policy describes Our policies and procedures on the collection, use, and disclosure of Your information when You use the Service and tells You about Your privacy rights and how the law protects You.
@@ -115,7 +95,7 @@ const Privacy: React.FC = () => {
           <section>
             <h2 className={h2}>2. Multi-Product Scope and Corporate Roles</h2>
             <p className="mb-4">
-              This Privacy Policy applies to all websites, applications, digital products, and services operated under HyperlandHQ, including EazySales, Caselify, CaptionHype, and custom client software solutions.
+              This Privacy Policy applies to all websites, applications, digital products, and services operated under HyperlandHQ, including VendorDigit, Caselify, CaptionHype, and custom client software solutions.
             </p>
             <p className="mb-4">
               Depending on Your relationship with Us, HyperlandHQ may act as either a Data Controller or a Data Processor:

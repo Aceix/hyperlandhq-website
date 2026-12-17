@@ -27,6 +27,13 @@ Defined in `index.css` under `@theme`, usable as Tailwind utilities
 | `--font-serif` | `'Instrument Serif', serif` | CaptionHype pages only. |
 | `--radius-lg/xl/2xl/3xl` | all `8px` | **Every radius token is 8px on purpose.** The brand reads as square-ish; do not reintroduce large pill radii on cards or sections. Small controls (dots, avatars) may still be `rounded-full`. |
 
+### Logo
+
+A dark green square (`#113021`) with a cream `>_` prompt (`#F1EDE2`) and the lowercase wordmark
+"hyperlandhq". Use `components/Logo.tsx`; the same drawing is in `public/favicon.svg`, and PNG
+versions for phones and search are in `public/images/icons`. Change all of them together. In
+sentences the name stays "HyperlandHQ". These two colours are for the logo only.
+
 ### Light and dark
 
 The whole site has a light (default) and dark theme, switched from the navbar.
@@ -63,11 +70,8 @@ pins them to light.
 - `#853dc1`, `#171837`, `#fd42e6`, `#FFACEA` and the purple/violet family belong to
   **CaptionHype**, a product with its own identity (`pages/CaptionHype*.tsx`, and the
   CaptionHype card on the homepage). Never let these leak into HyperlandHQ surfaces.
-- `#E25C3D` (orange eyebrow, Services) and `#0E9D44` (CTA green, final CTA block) are
-  one-off legacy values that predate the `primary` token. Prefer `primary` for new work;
-  if you touch those blocks, migrating them to the token is a welcome cleanup.
-- `text-green-600` in `components/Layout.tsx` (navbar wordmark, mobile active link) is
-  Tailwind's green, not `#148B3B`. Same note applies.
+- `text-green-600` in `components/Layout.tsx` (mobile active link) is
+  Tailwind's green, not `#148B3B`. Prefer `primary` for new work.
 
 ---
 
@@ -103,10 +107,17 @@ Ghost button: transparent, `text-ink`, hover `bg-surface`, trailing
 **Reveal on scroll.** Add `reveal` (plus `stagger-1…4`) to a block; the
 `IntersectionObserver` in `index.html` adds `.active`. Styles are in `index.css`.
 
-**Word-by-word statement.** `components/ScrollRevealText.tsx` — words darken from
-`ink-faint` to `ink` as the block crosses the viewport. Honours
-`prefers-reduced-motion` (renders fully dark) and keeps the sentence readable to screen
-readers via an `sr-only` span with the visual words `aria-hidden`.
+**Word-by-word statement.** `components/ScrollRevealText.tsx`: words darken from `ink-faint` as the
+text crosses the viewport, running on through every block passed to it. Honours
+`prefers-reduced-motion` (renders fully dark), and each word is a single node, so screen readers and
+copy-paste read the text once.
+
+**Decoding title.** `components/DecodeText.tsx`: homepage H1 only. Letters settle from random
+glyphs once on arrival. The real text always stays in the page and sets the layout. Off under
+`prefers-reduced-motion`.
+
+**Service drawings.** `components/ServiceArt.tsx`: one small line drawing per capability on a quiet
+`tint-*` ground. They draw in once with the card, then rest. Keep the tints to these panels.
 
 **Marquees.** `animate-marquee` (30s linear infinite, `translateX(0 → -50%)`). Content
 must be duplicated exactly twice for the loop to be seamless.
@@ -119,9 +130,13 @@ The hero (`pages/Home.tsx`) follows a centred, editorial structure adapted from
 eleken.co, rebuilt in HyperlandHQ's palette:
 
 1. Centred column, max-width ~660px, 20px stack gap, on `#FAFAF8`.
-2. H1 → sub-paragraph → two buttons → single-line trust statement with a green dot.
-3. Full-width text strip ("Engineering precision", "Technical accuracy") directly beneath.
-4. Statement section: `ScrollRevealText`, ~580px centred, same `#FAFAF8` ground.
+2. H1 → sub-paragraph → two buttons → trust statement with a green dot (one line on desktop).
+3. Full-width text strip ("Product studio", "Software consultancy", "Built to scale") directly beneath.
+4. Statement section: one `ScrollRevealText` running through a heading and two paragraphs, ~580px centred, same
+   `#FAFAF8` ground.
+
+The "Book a … Call" buttons use `bookingLink` from `data/site.ts`. Set `BOOKING_URL` there to point
+them at a scheduling page; while it is empty they go to the contact form.
 
 ---
 
@@ -149,12 +164,27 @@ click follow the link at once instead of opening the project view ("Your product
 
 ---
 
+## Page metadata and link previews
+
+`components/SEO.tsx` declares each page's tags; `scripts/prerender.tsx` moves them into `<head>` at
+build time. Social apps ignore them anywhere else, so the build fails if any are missing from
+`<head>`, duplicated, or left in `<body>`.
+
+- A new route must be added to `routes` in `scripts/prerender.tsx` and to `public/sitemap.xml`.
+- Share images are 1200x630 opaque PNGs under 300 KB. Apps cache them by URL, so a redesigned image
+  needs a new filename.
+- Canonical and sitemap URLs end in a slash, because Netlify redirects the bare path.
+
+---
+
 ## Voice
 
-Plain, technical, confident. Short declaratives. The recurring themes are
-**precision, foundations, and building properly** — "Engineering precision",
-"technical accuracy", "we don't just build features; we build technical foundations".
-Avoid hype adjectives, exclamation marks, and generic agency filler.
+Plain, outcome-driven, confident. Write for a founder or executive: say **what we build, how we
+help, and why it matters to their business**. HyperlandHQ is both a **product studio** and a
+**software consultancy**; name both. The recurring theme is that we build and run our own products,
+so our advice is practical ("Builders first. Advisors because we've done the work.").
+Avoid abstract engineering jargon ("engineering precision", "technical foundations"), exclamation
+marks, and generic agency filler.
 
 ---
 
@@ -162,10 +192,10 @@ Avoid hype adjectives, exclamation marks, and generic agency filler.
 
 - **There are no client logo assets in `public/images`** — everything there is a product
   screenshot or a team photo. Do not fabricate client logos, testimonials, review counts,
-  or partner marks to fill a layout. The Works ring deliberately shows HyperlandHQ's
-  own shipped products (CaptionHype, Caselify, EazySales, Jotta Note, CareFusion) plus a
+  or partner marks to fill a layout. The Works ring shows only
+  shipped products (Caselify, VendorDigit, CaptionHype, Jotta Note, CareFusion) plus a
   "Your product" card that links to the contact form.
-- "Trusted by 20+ companies" is the sanctioned trust claim. Do not inflate it or invent
+- "Trusted by 20+ teams" is the sanctioned trust claim. Do not inflate it or invent
   new metrics (star ratings, NPS, revenue figures) that aren't supplied by the team.
 
 ## Live product links
@@ -174,7 +204,7 @@ Avoid hype adjectives, exclamation marks, and generic agency filler.
 |---|---|
 | CaptionHype | `/works/caption-hype` (internal page) |
 | Caselify | https://caselify.com/ |
-| EazySales | https://eazysales.online/ |
+| VendorDigit (formerly EazySales) | https://vendordigit.com/ |
 | CareFusion | https://carefusion.health/ |
 | Jotta Note | Chrome Web Store (link in `data/works.ts`) |
 | Contact | support@hyperlandhq.com |

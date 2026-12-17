@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, Moon, Sun, X } from 'lucide-react';
+import { Logo } from './Logo';
 import { useTheme } from './ThemeContext';
 
 const Navbar: React.FC = () => {
@@ -14,7 +15,8 @@ const Navbar: React.FC = () => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
     };
-    window.addEventListener('scroll', handleScroll);
+    handleScroll(); // the page may already be scrolled
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -45,14 +47,16 @@ const Navbar: React.FC = () => {
   return (
     <>
       <nav
-        className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-300 ${scrolled
-          ? 'bg-ground/80 backdrop-blur-md border-b border-line h-16'
-          : 'bg-transparent h-20'
+        // The border is always there, only transparent: adding it on scroll makes it
+        // fade in from the text colour, which flashes a dark line.
+        className={`fixed top-0 left-0 right-0 z-[100] border-b transition-[height,background-color,border-color,backdrop-filter] duration-300 ${scrolled
+          ? 'bg-ground/80 backdrop-blur-md border-line h-16'
+          : 'bg-ground/0 backdrop-blur-none border-transparent h-20'
           }`}
       >
         <div className="max-w-7xl mx-auto px-6 h-full flex items-center justify-between">
-          <Link to="/" className="text-xl font-bold tracking-tight text-ink relative z-50">
-            Hyperland<span className="text-green-600 dark:text-green-500 font-normal"> HQ</span>
+          <Link to="/" className="flex relative z-50" aria-label="HyperlandHQ home">
+            <Logo className="text-logo" />
           </Link>
 
           {/* Desktop Nav */}
@@ -123,9 +127,9 @@ const Footer: React.FC = () => {
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex flex-col md:flex-row justify-between items-start mb-12 md:mb-20 space-y-8 md:space-y-0 md:space-y-0">
           <div>
-            <h3 className="text-xl font-bold mb-2">HyperlandHQ</h3>
+            <Logo className="text-white mb-4" />
             <p className="text-neutral-300 text-sm max-w-xs leading-relaxed">
-              Design, develop, and scale products for companies that want to move fast and build properly.
+              HyperlandHQ is a product-focused software studio and consultancy helping companies design, build, and scale dependable digital products.
             </p>
           </div>
           <div className="flex flex-wrap gap-x-12 gap-y-6">
@@ -150,7 +154,7 @@ const Footer: React.FC = () => {
           </div>
         </div>
         <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-neutral-800 text-neutral-400 text-[10px] uppercase tracking-widest font-bold">
-          <p>&copy; {new Date().getFullYear()} HyperlandHQ. Build with precision.</p>
+          <p>&copy; {new Date().getFullYear()} HyperlandHQ. All rights reserved.</p>
           <div className="flex space-x-6 mt-4 md:mt-0">
             <Link to="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
             <Link to="/terms" className="hover:text-white transition-colors">Terms and Conditions</Link>

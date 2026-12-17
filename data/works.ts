@@ -25,33 +25,34 @@ export interface Work {
 
 export const works: Work[] = [
   {
-    name: "CaptionHype",
-    sector: "Social media",
-    engagement: "Design & build",
-    description:
-      "The purpose-built design platform for every social media person. Generate captions and enhance photos in seconds.",
-    link: { label: "See CaptionHype", to: "/works/caption-hype" },
-    image: "/images/captionhype/hero.webp",
-    print: { width: 400, height: 400 },
-  },
-  {
     name: "Caselify",
     sector: "Legal tech",
     engagement: "Product & platform",
     description:
-      "Integrated case management platform for legal practitioners and justice systems. Reimagined for modern efficiency.",
-    link: { label: "Visit website", href: "https://caselify.com/" },
+      "Modern case management software built for legal practitioners and justice systems. Streamlines filings, workflows, and client records so legal teams spend less time on paperwork and more time on cases.",
+    link: { label: "Visit Caselify", href: "https://caselify.com/" },
     image: "/images/caselify.webp",
     print: { width: 464, height: 330 },
   },
   {
-    name: "EazySales",
+    name: "VendorDigit",
     sector: "Commerce",
     engagement: "MVP to launch",
-    description: "Simple tool for managing products, prices, and stock levels for small teams. Focus on what sells.",
-    link: { label: "Visit website", href: "https://eazysales.online/" },
-    image: "/images/eazysales.webp",
-    print: { width: 440, height: 372 },
+    description:
+      "Straightforward inventory, pricing, and stock management for small retail teams. Built to cut out spreadsheet chaos so business owners can focus on what sells.",
+    link: { label: "Visit VendorDigit", href: "https://vendordigit.com/" },
+    image: "/images/vendordigit.webp",
+    print: { width: 464, height: 332 },
+  },
+  {
+    name: "CaptionHype",
+    sector: "Social media",
+    engagement: "Design & build",
+    description:
+      "A fast, purpose-built content tool for social media teams and creators. Enhance photos and generate ready-to-post captions in seconds.",
+    link: { label: "Visit CaptionHype", to: "/works/caption-hype" },
+    image: "/images/captionhype/hero.webp",
+    print: { width: 400, height: 400 },
   },
   {
     name: "Jotta Note",
@@ -81,8 +82,9 @@ export const works: Work[] = [
     name: "Your product",
     sector: "Next in line",
     engagement: "Let's talk",
-    description: "Your vision, engineered. We partner with founders to build the next category-defining product.",
-    link: { label: "Get started", to: "/contact#form" },
+    description:
+      "Have a product to launch—or an existing platform that needs senior technical direction? Let's map out the smartest path from concept to launch.",
+    link: { label: "Start a Conversation", to: "/contact#form" },
     direct: true,
     print: { width: 320, height: 420 },
   },

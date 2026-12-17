@@ -66,6 +66,10 @@ const MIN_GAP = 48;
 const MAX_TILT = (84 * Math.PI) / 180;
 const VIEW_TILT = (70 * Math.PI) / 180;
 const HISTORY = 256;
+/** How long a project takes to open or close, start to finish. */
+const OPEN_SECONDS = 0.7;
+const ROLL_SECONDS = 0.5; // the other prints rolling away or back, inside that time
+const ROLL_STAGGER = 0.03;
 
 const EASE_OPEN = bezier(0.25, 1, 0.5, 1);
 const EASE_ROLL = bezier(0.86, 0, 0.07, 1);
@@ -359,8 +363,10 @@ export const createRing = (canvas: HTMLCanvasElement, options: RingOptions): Rin
   };
 
   const step = (dt: number) => {
-    const stiffness = drag ? 140 : 42;
-    goal = drag ? target : goal + (target - goal) * approach(7, dt);
+    // A print clicked at the side must reach the front within OPEN_SECONDS.
+    const opening = opened !== null;
+    const stiffness = opening ? 420 : drag ? 140 : 42;
+    goal = drag ? target : goal + (target - goal) * approach(opening ? 24 : 7, dt);
     velocity += (stiffness * (goal - position) - 2 * Math.sqrt(stiffness) * velocity) * dt;
     position += velocity * dt;
     ringX = toPx(position);
@@ -373,16 +379,17 @@ export const createRing = (canvas: HTMLCanvasElement, options: RingOptions): Rin
     // Veil: rolls up the far side of the ring so the opened line shows no seam.
     const flat = progress.value ** 2;
     const veilGoal =
-      opened !== null ? Math.max(veilFloor, smoothstep((clock - openedAt) / 1.7)) : clamp(14 * flat);
-    veilStage += (veilGoal - veilStage) * approach(veilGoal > veilStage ? 9 : 2.4, dt);
-    veil += (veilStage - veil) * approach(veilStage > veil ? 9 : 2.4, dt);
+      opened !== null ? Math.max(veilFloor, smoothstep((clock - openedAt) / ROLL_SECONDS)) : clamp(14 * flat);
+    veilStage += (veilGoal - veilStage) * approach(veilGoal > veilStage ? 30 : 14, dt);
+    veil += (veilStage - veil) * approach(veilStage > veil ? 30 : 14, dt);
 
     // Paper
     const speed = previousX === null ? 0 : (ringX - previousX) / dt;
-    const acceleration = previousX === null ? 0 : clamp((speed - previousSpeed) / dt, -30000, 30000);
+    // No swing while a project opens: the fast turn would leave it swaying long after.
+    const acceleration = previousX === null || opening ? 0 : clamp((speed - previousSpeed) / dt, -30000, 30000);
     previousX = ringX;
     previousSpeed = speed;
-    const pull = (speed / R) ** 2 * R;
+    const pull = opening ? 0 : (speed / R) ** 2 * R;
     for (const p of prints) {
       const w = 2 * Math.PI * Math.sqrt(hang / p.height);
       p.swayVelocity += (0.85 * acceleration - w * w * p.sway - 0.68 * w * p.swayVelocity) * dt;
@@ -832,10 +839,10 @@ export const createRing = (canvas: HTMLCanvasElement, options: RingOptions): Rin
       target = index;
       tilt = 0;
       reportTilt();
-      progress.go(1, clock, 0, 2.4, EASE_OPEN);
+      progress.go(1, clock, 0, OPEN_SECONDS, EASE_OPEN);
       nearestFirst(index).forEach((p, rank) => {
-        if (rank === 0) p.roll.go(0, clock, 0, 0.4, EASE_OPEN);
-        else p.roll.go(1, clock, 0.06 * Math.min(rank, 8), 1.4, EASE_ROLL);
+        if (rank === 0) p.roll.go(0, clock, 0, 0.3, EASE_OPEN);
+        else p.roll.go(1, clock, ROLL_STAGGER * Math.min(rank, 6), ROLL_SECONDS, EASE_ROLL);
       });
       wake();
     },
@@ -843,10 +850,10 @@ export const createRing = (canvas: HTMLCanvasElement, options: RingOptions): Rin
     close() {
       if (opened === null) return;
       nearestFirst(opened).forEach((p, rank) => {
-        if (p.roll.value > 0 || p.roll.active) p.roll.go(0, clock, 0.3 + 0.07 * Math.min(rank, 8), 1.6, EASE_CLOSE);
+        if (p.roll.value > 0 || p.roll.active) p.roll.go(0, clock, ROLL_STAGGER * Math.min(rank, 6), ROLL_SECONDS, EASE_CLOSE);
       });
       opened = null;
-      progress.go(0, clock, 0.1, 2, EASE_CLOSE);
+      progress.go(0, clock, 0, OPEN_SECONDS, EASE_CLOSE);
       wake();
     },
 

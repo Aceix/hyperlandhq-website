@@ -31,8 +31,10 @@ const readColors = (): RingColors => {
 
 const Heading: React.FC = () => (
   <>
-    <span className="text-[10px] font-bold text-ink-soft uppercase tracking-[0.3em] mb-2 block short:hidden">What we have built</span>
-    <h2 className="text-3xl lg:text-[40px] short:text-xl font-bold text-ink tracking-tight leading-tight">Our works</h2>
+    <span className="text-[10px] font-bold text-ink-soft uppercase tracking-[0.3em] mb-2 block short:hidden">
+      Our products &amp; client work
+    </span>
+    <h2 className="text-3xl lg:text-[40px] short:text-xl font-bold text-ink tracking-tight leading-tight">Featured works</h2>
   </>
 );
 
@@ -173,7 +175,7 @@ const WorksRing: React.FC<{ onUnavailable: () => void }> = ({ onUnavailable }) =
     };
     const update = () => {
       frame = 0;
-      if (!engine.current) return;
+      if (!engine.current || !track.current) return; // the page may have just been left
       if (gliding.current !== null) {
         if (Math.abs(window.scrollY - gliding.current) > 2) return;
         gliding.current = null;
@@ -329,11 +331,11 @@ const WorksRing: React.FC<{ onUnavailable: () => void }> = ({ onUnavailable }) =
   const pad = (n: number) => String(n).padStart(2, "0");
   const control =
     "w-11 h-11 flex items-center justify-center rounded-lg text-ink hover:bg-surface disabled:text-ink-faint disabled:hover:bg-transparent transition-colors cursor-pointer disabled:cursor-default";
-  const chrome = `transition-opacity duration-300 ${isOpen ? "opacity-0 pointer-events-none" : "opacity-100 delay-300"}`;
-  // Project lines rise one after another once the print has nearly arrived.
+  const chrome = `transition-opacity duration-200 ${isOpen ? "opacity-0 pointer-events-none" : "opacity-100 delay-200"}`;
+  // Project lines rise one after another as the print arrives, ending with it (OPEN_SECONDS in ringEngine.ts).
   const line = (i: number) => ({
-    className: `transition-[opacity,translate] ${isOpen ? "duration-700 opacity-100 translate-y-0" : "duration-200 opacity-0 translate-y-4"}`,
-    style: { transitionDelay: isOpen ? `${800 + i * 60}ms` : "0ms", transitionTimingFunction: "cubic-bezier(.22,1,.36,1)" },
+    className: `transition-[opacity,translate] ${isOpen ? "duration-300 opacity-100 translate-y-0" : "duration-150 opacity-0 translate-y-4"}`,
+    style: { transitionDelay: isOpen ? `${280 + i * 40}ms` : "0ms", transitionTimingFunction: "cubic-bezier(.22,1,.36,1)" },
   });
 
   return (

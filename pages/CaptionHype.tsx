@@ -71,7 +71,7 @@ const CaptionHype: React.FC = () => {
     operatingSystem: "iOS",
     description:
       "CaptionHype helps creators, businesses, and brands generate engaging captions and enhance photos in seconds with AI.",
-    url: `${SITE_URL}/works/caption-hype`,
+    url: `${SITE_URL}/works/caption-hype/`,
     offers: {
       "@type": "Offer",
       price: "0",
@@ -85,7 +85,10 @@ const CaptionHype: React.FC = () => {
         title="CaptionHype | AI Caption Generator & Photo Enhancer"
         description="CaptionHype helps creators, businesses, and brands generate engaging captions and enhance photos in seconds with AI. Free to start, no sign up required."
         path="/works/caption-hype"
-        image={`${SITE_URL}/images/captionhype/hero%20below.png`}
+        image={{
+          path: "/images/captionhype/og-captionhype.png",
+          alt: "CaptionHype: Your photo deserves better captions",
+        }}
         type="product"
         jsonLd={jsonLd}
       />

@@ -18,12 +18,14 @@ import NotFound from './pages/NotFound';
 const PageWrapper: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { pathname, hash } = useLocation();
   
-  React.useEffect(() => {
+  // Before paint and instant: the site-wide smooth scrolling would otherwise glide
+  // through the new page and leave the navbar in its scrolled state.
+  React.useLayoutEffect(() => {
     const anchor = hash && document.getElementById(hash.slice(1));
     if (anchor) {
       anchor.scrollIntoView({ behavior: 'instant' });
     } else if (!hash) {
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, behavior: 'instant' });
     }
   }, [pathname, hash]);
 

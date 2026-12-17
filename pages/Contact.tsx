@@ -41,7 +41,7 @@ const Contact: React.FC = () => {
     <div className="bg-ground pt-24 pb-16 md:pt-32 md:pb-24 px-6 md:px-12">
       <SEO
         title="Contact | HyperlandHQ"
-        description="Get in touch with HyperlandHQ to discuss your next MVP, product build, or design partnership."
+        description="Talk to HyperlandHQ about software consultancy, an MVP, or a custom web or mobile build."
         path="/contact"
       />
       <div className="max-w-7xl mx-auto">
@@ -56,33 +56,10 @@ const Contact: React.FC = () => {
               Let’s turn your ideas into something powerful—fill out the form to begin.
             </p>
 
-            {/* Founder Card */}
-            <div className="bg-ground-cool rounded-lg p-6 md:p-8 mb-12 md:mb-16 max-w-sm reveal stagger-1">
-              <div className="flex items-center space-x-4 mb-6">
-                <div className="w-12 h-12 rounded-full overflow-hidden bg-surface-strong">
-                  <img
-                    src="/images/pearl-pic.jpg"
-                    className="w-full h-full object-cover"
-                    alt="Pearl"
-                  />
-                </div>
-                <div>
-                  <h2 className="text-[10px] font-bold text-ink uppercase tracking-widest">Want to have a chat with the founder?</h2>
-                  <p className="text-[10px] text-ink-muted uppercase tracking-[0.2em] mt-1">PEARL / CO-FOUNDER</p>
-                </div>
-              </div>
-            </div>
-
             {/* Contact Details Footer */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 text-[10px] font-bold uppercase tracking-[0.3em] reveal stagger-2">
-              <div>
-                <p className="text-ink-muted mb-4">Email</p>
-                <a href="mailto:support@hyperlandhq.com" className="text-ink break-all">support@hyperlandhq.com</a>
-              </div>
-              <div>
-                <p className="text-ink-muted mb-4">Location</p>
-                <p className="text-ink">Remote / Global</p>
-              </div>
+            <div className="text-[10px] font-bold uppercase tracking-[0.3em] reveal stagger-1">
+              <p className="text-ink-muted mb-4">Email</p>
+              <a href="mailto:support@hyperlandhq.com" className="text-ink break-all">support@hyperlandhq.com</a>
             </div>
           </div>
 
@@ -154,10 +131,10 @@ const Contact: React.FC = () => {
                   onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
                 >
                   <option value="" disabled>What's your total budget for this project?*</option>
-                  <option value="< $10k">&lt; $1k</option>
-                  <option value="$10k-$25k">$1k-$5k</option>
-                  <option value="$25k-$50k">$5k-$10k</option>
-                  <option value="$50k+">$10k+</option>
+                  <option value="< $1k">&lt; $1k</option>
+                  <option value="$1k-$5k">$1k-$5k</option>
+                  <option value="$5k-$10k">$5k-$10k</option>
+                  <option value="$10k+">$10k+</option>
                 </select>
                 <ChevronDown className="absolute right-0 top-1/2 -translate-y-1/2 text-ink-muted pointer-events-none" size={14} />
               </div>
@@ -170,6 +147,7 @@ const Contact: React.FC = () => {
                   onChange={(e) => setFormData({ ...formData, service: e.target.value })}
                 >
                   <option value="" disabled>What service are you interested in?*</option>
+                  <option value="Software consultancy">Software consultancy</option>
                   <option value="Full Product">Full Product</option>
                   <option value="MVP Build">MVP Build</option>
                   <option value="Brand Design/UI/UX">Brand Design/UI/UX</option>

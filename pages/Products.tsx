@@ -22,11 +22,11 @@ const Products: React.FC = () => {
       link: "https://caselify.com/",
     },
     {
-      id: "eazysales",
-      displayName: "Eazysales",
+      id: "vendordigit",
+      displayName: "VendorDigit",
       tagline: "software development | inventory management | web design",
-      image: "/images/eazysales.webp",
-      link: "https://eazysales.online/",
+      image: "/images/vendordigit.webp",
+      link: "https://vendordigit.com/",
     },
     {
       id: "Carefusion",
@@ -40,15 +40,15 @@ const Products: React.FC = () => {
   return (
     <div className="bg-ground pt-32 pb-24 px-6 md:px-12">
       <SEO
-        title="Our Work | HyperlandHQ Software Studio"
-        description="See the products HyperlandHQ has designed and built — CaptionHype, Caselify, EazySales, and CareFusion — spanning social media, legal tech, commerce, and health tech."
+        title="Our Work | Products & Client Work by HyperlandHQ"
+        description="Software HyperlandHQ has designed and built: Caselify for legal tech, VendorDigit for commerce, CaptionHype for social media, and CareFusion for health tech."
         path="/works"
       />
       <div className="max-w-7xl mx-auto">
         {/* Hero Section */}
         <div className="mb-12 md:mb-24 reveal">
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-medium text-ink mb-8 tracking-tighter max-w-4xl">
-            Turning ideas into world-class digital products.
+            Real software, shipped and in the wild.
           </h1>
         </div>
 
