@@ -1,6 +1,10 @@
 @import "tailwindcss";
 
 @variant dark (&:where(.dark, .dark *));
+/* Side-by-side layouts for screens wider than they are tall, phones included. */
+@custom-variant wide (@media (min-aspect-ratio: 21/20));
+/* Phones held sideways. */
+@custom-variant short (@media (max-height: 520px));
 
 @theme {
   --color-brand-light: #FFFFFF;
@@ -8,6 +12,26 @@
   --color-primary: #148B3B;
   --color-primary-hover: #0E632A;
   
+  /* Semantic colours. Use these for anything that should follow the theme;
+     the dark values are in the .dark block below. */
+  --color-ground: #FFFFFF;        /* page */
+  --color-ground-warm: #FAFAF8;   /* hero, statement, works */
+  --color-ground-cool: #FAFAFA;   /* services, approach, FAQ, form fields */
+  --color-surface: #FFFFFF;       /* cards */
+  --color-surface-muted: #F5F5F5; /* image placeholders, quiet buttons */
+  --color-surface-strong: #E5E5E5;
+  --color-line-faint: #FAFAFA;
+  --color-line: #F5F5F5;
+  --color-line-strong: #E5E5E5;
+  --color-ink: #171717;           /* headings, primary text */
+  --color-ink-body: #525252;
+  --color-ink-soft: #737373;
+  --color-ink-muted: #A3A3A3;     /* eyebrows, micro-labels */
+  --color-ink-faint: #D4D4D4;     /* unrevealed text, rail dots */
+  --color-inverse: #171717;       /* primary button */
+  --color-inverse-hover: #262626;
+  --color-on-inverse: #FFFFFF;
+
   --font-sans: 'DM Sans', 'Inter', sans-serif;
   --font-serif: 'Instrument Serif', serif;
 
@@ -32,14 +56,49 @@
 
   @keyframes fadeInBlur {
     from { opacity: 0; filter: blur(10px); transform: scale(0.98); }
-    to { opacity: 1; filter: blur(0); transform: scale(1); }
+    /* `none`, not blur(0): a lingering filter keeps the whole page in one layer. */
+    to { opacity: 1; filter: none; transform: none; }
   }
+}
+
+:root {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+  --color-ground: #000000;
+  --color-ground-warm: #0D0D0D;
+  --color-ground-cool: #0D0D0D;
+  --color-surface: #1A1A1A;
+  --color-surface-muted: #1F1F1F;
+  --color-surface-strong: #2E2E2E;
+  --color-line-faint: #1A1A1A;
+  --color-line: #2E2E2E;
+  --color-line-strong: #525252;
+  --color-ink: #FAFAFA;
+  /* Reading text stays at 7:1 or better on every dark surface. */
+  --color-ink-body: #E0E0E0;
+  --color-ink-soft: #C8C8C8;
+  --color-ink-muted: #B0B0B0;
+  --color-ink-faint: #707070;
+  --color-inverse: #FAFAFA;
+  --color-inverse-hover: #D4D4D4;
+  --color-on-inverse: #171717;
 }
 
 body {
   font-family: 'DM Sans', sans-serif;
-  background-color: #FFFFFF;
-  color: #000000;
+  background-color: var(--color-ground);
+  color: var(--color-ink);
+}
+
+/* Theme change: the new theme spreads as a circle from the toggle
+   (components/ThemeContext.tsx animates the clip-path). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 ::selection {
@@ -57,16 +116,16 @@ html {
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: var(--color-surface-muted);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #ccc;
+  background: var(--color-ink-faint);
   border-radius: 8px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #999;
+  background: var(--color-ink-muted);
 }
 
 .reveal {

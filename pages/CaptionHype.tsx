@@ -181,7 +181,7 @@ const CaptionHype: React.FC = () => {
 
             <h1 className="text-6xl md:text-[88px] font-serif leading-[1.08] tracking-normal mb-8 text-[#171837]">
               Your photo deserves <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#853dc1] via-[#fd42e6] to-[#7c3aed] italic">better captions.</span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#853dc1] via-[#fd42e6] to-[#7c3aed]">better captions.</span>
             </h1>
 
             <p className="text-lg md:text-[19px] text-[#4c4352] max-w-2xl mx-auto mb-10 leading-relaxed font-medium">

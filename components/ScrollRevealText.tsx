@@ -8,7 +8,7 @@ interface ScrollRevealTextProps {
 /**
  * Statement paragraph that fills in word by word as the section scrolls through
  * the viewport. Each word is a single node whose colour interpolates from
- * neutral-300 to neutral-900 based on scroll progress — single nodes keep
+ * ink-faint to ink based on scroll progress — single nodes keep
  * copy-paste and screen readers reading the sentence once.
  */
 export const ScrollRevealText: React.FC<ScrollRevealTextProps> = ({ text, className = "" }) => {
@@ -59,18 +59,13 @@ export const ScrollRevealText: React.FC<ScrollRevealTextProps> = ({ text, classN
 
   const head = progress * words.length;
 
-  // neutral-300 (#d4d4d4) -> neutral-900 (#171717)
-  const BASE = [212, 212, 212];
-  const DARK = [23, 23, 23];
-
   return (
     <p ref={ref} className={className}>
       {words.map((word, i) => {
         const t = Math.min(1, Math.max(0, head - i));
-        const c = BASE.map((b, idx) => Math.round(b + (DARK[idx] - b) * t));
         return (
           <React.Fragment key={`${word}-${i}`}>
-            <span style={{ color: `rgb(${c[0]}, ${c[1]}, ${c[2]})` }}>{word}</span>
+            <span style={{ color: `color-mix(in srgb, var(--color-ink) ${Math.round(t * 100)}%, var(--color-ink-faint))` }}>{word}</span>
             {i < words.length - 1 ? " " : null}
           </React.Fragment>
         );

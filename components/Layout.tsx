@@ -1,12 +1,14 @@
 
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
+import { Menu, Moon, Sun, X } from 'lucide-react';
+import { useTheme } from './ThemeContext';
 
 const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
+  const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -44,13 +46,13 @@ const Navbar: React.FC = () => {
     <>
       <nav
         className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-300 ${scrolled
-          ? 'bg-white/80 backdrop-blur-md border-b border-neutral-100 h-16'
+          ? 'bg-ground/80 backdrop-blur-md border-b border-line h-16'
           : 'bg-transparent h-20'
           }`}
       >
         <div className="max-w-7xl mx-auto px-6 h-full flex items-center justify-between">
-          <Link to="/" className="text-xl font-bold tracking-tight text-neutral-900 relative z-50">
-            Hyperland<span className="text-green-600 font-normal"> HQ</span>
+          <Link to="/" className="text-xl font-bold tracking-tight text-ink relative z-50">
+            Hyperland<span className="text-green-600 dark:text-green-500 font-normal"> HQ</span>
           </Link>
 
           {/* Desktop Nav */}
@@ -59,17 +61,26 @@ const Navbar: React.FC = () => {
               <Link
                 key={item.name}
                 to={item.path}
-                className="text-sm font-medium text-neutral-600 hover:text-neutral-900 transition-colors"
+                className="text-sm font-medium text-ink-body hover:text-ink transition-colors"
               >
                 {item.name}
               </Link>
             ))}
           </div>
 
-          <div className="flex items-center space-x-4">
+          <div className="flex items-center space-x-1 relative z-50">
+            <button
+              type="button"
+              className="w-11 h-11 -mr-3 max-md:mr-0 flex items-center justify-center text-ink-body hover:text-ink transition-colors cursor-pointer"
+              onClick={(e) => toggleTheme(e.currentTarget)}
+              aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+            >
+              {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+            </button>
+
             {/* Mobile Nav Toggle */}
             <button
-              className="md:hidden p-2 text-neutral-900 relative z-50"
+              className="md:hidden p-2 text-ink relative z-50"
               onClick={() => setIsOpen(!isOpen)}
               aria-expanded={isOpen}
               aria-label={isOpen ? 'Close menu' : 'Open menu'}
@@ -85,7 +96,7 @@ const Navbar: React.FC = () => {
           the navbar box. z-[90] keeps it above all page content while the
           nav bar (z-[100]) with the toggle stays clickable on top. */}
       <div
-        className={`md:hidden fixed inset-0 bg-white z-[90] transition-transform duration-300 ease-in-out ${isOpen ? 'translate-x-0' : 'translate-x-full'
+        className={`md:hidden fixed inset-0 bg-ground z-[90] transition-transform duration-300 ease-in-out ${isOpen ? 'translate-x-0' : 'translate-x-full'
           }`}
       >
         <div className="px-6 pt-32 flex flex-col space-y-8 h-full overflow-y-auto pb-12">
@@ -94,7 +105,7 @@ const Navbar: React.FC = () => {
               key={item.name}
               to={item.path}
               onClick={() => setIsOpen(false)}
-              className={`text-4xl font-bold transition-colors ${isActive(item.path) ? 'text-green-600' : 'text-neutral-900 hover:text-green-600'
+              className={`text-4xl font-bold transition-colors ${isActive(item.path) ? 'text-green-600 dark:text-green-500' : 'text-ink hover:text-green-600 dark:hover:text-green-500'
                 }`}
             >
               {item.name}
@@ -108,37 +119,37 @@ const Navbar: React.FC = () => {
 
 const Footer: React.FC = () => {
   return (
-    <footer className="bg-black pt-16 pb-8 md:pt-24 md:pb-12 text-white">
+    <footer className="bg-black dark:border-t dark:border-neutral-800 pt-16 pb-8 md:pt-24 md:pb-12 text-white">
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex flex-col md:flex-row justify-between items-start mb-12 md:mb-20 space-y-8 md:space-y-0 md:space-y-0">
           <div>
             <h3 className="text-xl font-bold mb-2">HyperlandHQ</h3>
-            <p className="text-neutral-500 text-sm max-w-xs leading-relaxed">
+            <p className="text-neutral-300 text-sm max-w-xs leading-relaxed">
               Design, develop, and scale products for companies that want to move fast and build properly.
             </p>
           </div>
           <div className="flex flex-wrap gap-x-12 gap-y-6">
             <div className="flex flex-col space-y-3">
-              <span className="text-xs font-bold text-neutral-600 uppercase tracking-widest">Company</span>
-              <Link to="/" className="text-sm text-neutral-400 hover:text-white transition-colors">Home</Link>
-              <Link to="/works" className="text-sm text-neutral-400 hover:text-white transition-colors">Works</Link>
-              <Link to="/about" className="text-sm text-neutral-400 hover:text-white transition-colors">About</Link>
-              <Link to="/contact" className="text-sm text-neutral-400 hover:text-white transition-colors">Contact</Link>
+              <span className="text-xs font-bold text-neutral-400 uppercase tracking-widest">Company</span>
+              <Link to="/" className="text-sm text-neutral-200 hover:text-white transition-colors">Home</Link>
+              <Link to="/works" className="text-sm text-neutral-200 hover:text-white transition-colors">Works</Link>
+              <Link to="/about" className="text-sm text-neutral-200 hover:text-white transition-colors">About</Link>
+              <Link to="/contact" className="text-sm text-neutral-200 hover:text-white transition-colors">Contact</Link>
             </div>
             <div className="flex flex-col space-y-3">
-              <span className="text-xs font-bold text-neutral-600 uppercase tracking-widest">Social</span>
-              <a href="https://twitter.com/hyperlandhq" target="_blank" rel="noopener noreferrer" className="text-sm text-neutral-400 hover:text-white transition-colors">Twitter</a>
-              <a href="https://github.com/hyperlandhq" target="_blank" rel="noopener noreferrer" className="text-sm text-neutral-400 hover:text-white transition-colors">GitHub</a>
-              <a href="https://linkedin.com/company/hyperlandhq" target="_blank" rel="noopener noreferrer" className="text-sm text-neutral-400 hover:text-white transition-colors">LinkedIn</a>
+              <span className="text-xs font-bold text-neutral-400 uppercase tracking-widest">Social</span>
+              <a href="https://twitter.com/hyperlandhq" target="_blank" rel="noopener noreferrer" className="text-sm text-neutral-200 hover:text-white transition-colors">Twitter</a>
+              <a href="https://github.com/hyperlandhq" target="_blank" rel="noopener noreferrer" className="text-sm text-neutral-200 hover:text-white transition-colors">GitHub</a>
+              <a href="https://linkedin.com/company/hyperlandhq" target="_blank" rel="noopener noreferrer" className="text-sm text-neutral-200 hover:text-white transition-colors">LinkedIn</a>
             </div>
             <div className="flex flex-col space-y-3">
-              <span className="text-xs font-bold text-neutral-600 uppercase tracking-widest">Legal</span>
-              <Link to="/privacy" className="text-sm text-neutral-400 hover:text-white transition-colors">Privacy Policy</Link>
-              <Link to="/terms" className="text-sm text-neutral-400 hover:text-white transition-colors">Terms and Conditions</Link>
+              <span className="text-xs font-bold text-neutral-400 uppercase tracking-widest">Legal</span>
+              <Link to="/privacy" className="text-sm text-neutral-200 hover:text-white transition-colors">Privacy Policy</Link>
+              <Link to="/terms" className="text-sm text-neutral-200 hover:text-white transition-colors">Terms and Conditions</Link>
             </div>
           </div>
         </div>
-        <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-neutral-800 text-neutral-600 text-[10px] uppercase tracking-widest font-bold">
+        <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-neutral-800 text-neutral-400 text-[10px] uppercase tracking-widest font-bold">
           <p>&copy; {new Date().getFullYear()} HyperlandHQ. Build with precision.</p>
           <div className="flex space-x-6 mt-4 md:mt-0">
             <Link to="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
@@ -155,7 +166,12 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
   const isCaptionHype = location.pathname.startsWith('/works/caption-hype');
 
   return (
-    <div className="min-h-screen flex flex-col bg-white overflow-x-hidden">
+    // `overflow-x-clip`, not `hidden`: hidden creates a scroll container, which
+    // breaks the pinned Works section. CaptionHype has its own light identity
+    // and does not follow the theme.
+    <div
+      className={`min-h-screen flex flex-col overflow-x-clip ${isCaptionHype ? 'bg-white text-neutral-900 scheme-light' : 'bg-ground'}`}
+    >
       {!isCaptionHype && <Navbar />}
       <main className="flex-grow">
         {children}

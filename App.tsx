@@ -19,7 +19,10 @@ const PageWrapper: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { pathname, hash } = useLocation();
   
   React.useEffect(() => {
-    if (!hash) {
+    const anchor = hash && document.getElementById(hash.slice(1));
+    if (anchor) {
+      anchor.scrollIntoView({ behavior: 'instant' });
+    } else if (!hash) {
       window.scrollTo(0, 0);
     }
   }, [pathname, hash]);

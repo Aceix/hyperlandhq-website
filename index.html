@@ -30,6 +30,15 @@
   <link rel="apple-touch-icon" href="/favicon.svg" />
   <link rel="manifest" href="/manifest.json" />
   <meta name="theme-color" content="#148B3B" />
+  <!-- Apply the saved theme before first paint (components/ThemeContext.tsx owns it after that) -->
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+        document.querySelector('meta[name="theme-color"]').content = '#000000';
+      }
+    } catch (e) {}
+  </script>
 
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -46,7 +55,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Instrument+Serif:ital@0;1&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Instrument+Serif&display=swap"
     rel="stylesheet">
 
   <!-- Google Analytics 4: replace G-XXXXXXXXXX with your real Measurement ID -->
@@ -59,7 +68,7 @@
   </script>
 </head>
 
-<body class="bg-white text-neutral-900 transition-colors duration-500 antialiased">
+<body class="antialiased">
 
   <!-- Google Tag Manager (noscript) -->
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NZK8QQPG" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>

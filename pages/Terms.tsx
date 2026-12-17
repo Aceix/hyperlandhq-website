@@ -1,11 +1,11 @@
 import React, { useEffect } from 'react';
 import { SEO } from '../components/SEO';
 
-const h2 = 'font-bold text-neutral-900 mb-6 uppercase tracking-wider text-sm';
-const h3 = 'font-bold text-neutral-900 mb-3';
-const strong = 'font-semibold text-neutral-900';
-const link = 'text-green-600 hover:underline font-medium';
-const th = 'text-left font-bold text-neutral-900 py-3 pr-6 align-top';
+const h2 = 'font-bold text-ink mb-6 uppercase tracking-wider text-sm';
+const h3 = 'font-bold text-ink mb-3';
+const strong = 'font-semibold text-ink';
+const link = 'text-green-600 dark:text-green-500 hover:underline font-medium';
+const th = 'text-left font-bold text-ink py-3 pr-6 align-top';
 const td = 'py-3 pr-6 align-top';
 
 const supportEmail = <a href="mailto:support@hyperlandhq.com" className={link}>support@hyperlandhq.com</a>;
@@ -38,7 +38,7 @@ const Terms: React.FC = () => {
   }, []);
 
   return (
-    <div className="bg-white px-6 pt-32 pb-24 md:pt-40 md:pb-40">
+    <div className="bg-ground px-6 pt-32 pb-24 md:pt-40 md:pb-40">
       <SEO
         title="Terms and Conditions | HyperlandHQ"
         description="Read the Terms and Conditions governing your use of HyperlandHQ websites, applications, and services."
@@ -46,18 +46,18 @@ const Terms: React.FC = () => {
       />
       <div className="max-w-3xl mx-auto">
         <header className="mb-20 reveal">
-          <span className="text-[10px] font-bold text-neutral-400 uppercase tracking-[0.4em] block mb-6">
+          <span className="text-[10px] font-bold text-ink-muted uppercase tracking-[0.4em] block mb-6">
             LEGAL
           </span>
-          <h1 className="text-4xl md:text-6xl font-bold text-neutral-900 tracking-tight leading-tight mb-8">
-            Terms and <span className="font-serif italic font-normal text-neutral-500">Conditions</span>
+          <h1 className="text-4xl md:text-6xl font-bold text-ink tracking-tight leading-tight mb-8">
+            Terms and Conditions
           </h1>
-          <p className="text-neutral-500 text-sm uppercase tracking-widest font-bold">
+          <p className="text-ink-soft text-sm uppercase tracking-widest font-bold">
             Last Updated: October 11, 2026
           </p>
         </header>
 
-        <div className="space-y-12 text-neutral-600 leading-relaxed reveal stagger-1">
+        <div className="space-y-12 text-ink-body leading-relaxed reveal stagger-1">
           <section>
             <p>
               Please read these Terms and Conditions carefully before using any websites, mobile applications, or software services operated under HyperlandHQ.
@@ -145,9 +145,9 @@ const Terms: React.FC = () => {
               We offer both free tiers and paid subscriptions (Monthly and Annual plans). Payments are processed through authorized payment channels based on the platform used:
             </p>
             <div className="overflow-x-auto mb-6">
-              <table className="w-full min-w-[520px] text-sm border-t border-neutral-100">
+              <table className="w-full min-w-[520px] text-sm border-t border-line">
                 <thead>
-                  <tr className="border-b border-neutral-100">
+                  <tr className="border-b border-line">
                     <th className={th}>Payment Category</th>
                     <th className={th}>Supported Methods &amp; Channels</th>
                     <th className={th}>Billing Terms</th>
@@ -155,7 +155,7 @@ const Terms: React.FC = () => {
                 </thead>
                 <tbody>
                   {paymentChannels.map(([category, methods, billing]) => (
-                    <tr key={category} className="border-b border-neutral-100">
+                    <tr key={category} className="border-b border-line">
                       <td className={`${td} ${strong}`}>{category}</td>
                       <td className={td}>{methods}</td>
                       <td className={td}>{billing}</td>

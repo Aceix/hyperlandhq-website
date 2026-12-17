@@ -1,11 +1,11 @@
 import React, { useEffect } from 'react';
 import { SEO } from '../components/SEO';
 
-const h2 = 'font-bold text-neutral-900 mb-6 uppercase tracking-wider text-sm';
-const h3 = 'font-bold text-neutral-900 mb-3';
-const strong = 'font-semibold text-neutral-900';
-const link = 'text-green-600 hover:underline font-medium';
-const th = 'text-left font-bold text-neutral-900 py-3 pr-6 align-top';
+const h2 = 'font-bold text-ink mb-6 uppercase tracking-wider text-sm';
+const h3 = 'font-bold text-ink mb-3';
+const strong = 'font-semibold text-ink';
+const link = 'text-green-600 dark:text-green-500 hover:underline font-medium';
+const th = 'text-left font-bold text-ink py-3 pr-6 align-top';
 const td = 'py-3 pr-6 align-top';
 
 const definitions: [string, React.ReactNode][] = [
@@ -66,7 +66,7 @@ const Privacy: React.FC = () => {
   }, []);
 
   return (
-    <div className="bg-white px-6 pt-32 pb-24 md:pt-40 md:pb-40">
+    <div className="bg-ground px-6 pt-32 pb-24 md:pt-40 md:pb-40">
       <SEO
         title="Privacy Policy | HyperlandHQ"
         description="Read HyperlandHQ's Privacy Policy to learn how we collect, use, and safeguard your information across our websites and applications."
@@ -74,18 +74,18 @@ const Privacy: React.FC = () => {
       />
       <div className="max-w-3xl mx-auto">
         <header className="mb-20 reveal">
-          <span className="text-[10px] font-bold text-neutral-400 uppercase tracking-[0.4em] block mb-6">
+          <span className="text-[10px] font-bold text-ink-muted uppercase tracking-[0.4em] block mb-6">
             LEGAL
           </span>
-          <h1 className="text-4xl md:text-6xl font-bold text-neutral-900 tracking-tight leading-tight mb-8">
-            Privacy <span className="font-serif italic font-normal text-neutral-500">Policy</span>
+          <h1 className="text-4xl md:text-6xl font-bold text-ink tracking-tight leading-tight mb-8">
+            Privacy Policy
           </h1>
-          <p className="text-neutral-500 text-sm uppercase tracking-widest font-bold">
+          <p className="text-ink-soft text-sm uppercase tracking-widest font-bold">
             Last Updated: October 11, 2026
           </p>
         </header>
 
-        <div className="space-y-12 text-neutral-600 leading-relaxed reveal stagger-1">
+        <div className="space-y-12 text-ink-body leading-relaxed reveal stagger-1">
           <section className="space-y-4">
             <p>
               This Privacy Policy describes Our policies and procedures on the collection, use, and disclosure of Your information when You use the Service and tells You about Your privacy rights and how the law protects You.
@@ -206,9 +206,9 @@ const Privacy: React.FC = () => {
               We retain Personal Data only for as long as necessary to fulfill the purposes set out in this policy. When retention periods expire, data is securely deleted or anonymized.
             </p>
             <div className="overflow-x-auto">
-              <table className="w-full min-w-130 text-sm border-t border-neutral-100">
+              <table className="w-full min-w-130 text-sm border-t border-line">
                 <thead>
-                  <tr className="border-b border-neutral-100">
+                  <tr className="border-b border-line">
                     <th className={th}>Category of Data</th>
                     <th className={th}>Purpose of Retention</th>
                     <th className={th}>Maximum Retention Period</th>
@@ -216,7 +216,7 @@ const Privacy: React.FC = () => {
                 </thead>
                 <tbody>
                   {retention.map(([category, purpose, period]) => (
-                    <tr key={category} className="border-b border-neutral-100">
+                    <tr key={category} className="border-b border-line">
                       <td className={`${td} ${strong}`}>{category}</td>
                       <td className={td}>{purpose}</td>
                       <td className={td}>{period}</td>
@@ -246,16 +246,16 @@ const Privacy: React.FC = () => {
               <span className={strong}>California Residents (CCPA / CPRA and CalOPPA):</span> Pursuant to California privacy laws, California residents have specific rights regarding their Personal Information:
             </p>
             <div className="overflow-x-auto mb-6">
-              <table className="w-full min-w-105 text-sm border-t border-neutral-100">
+              <table className="w-full min-w-105 text-sm border-t border-line">
                 <thead>
-                  <tr className="border-b border-neutral-100">
+                  <tr className="border-b border-line">
                     <th className={th}>California Consumer Right</th>
                     <th className={th}>Description</th>
                   </tr>
                 </thead>
                 <tbody>
                   {californiaRights.map(([right, description]) => (
-                    <tr key={right} className="border-b border-neutral-100">
+                    <tr key={right} className="border-b border-line">
                       <td className={`${td} ${strong}`}>{right}</td>
                       <td className={td}>{description}</td>
                     </tr>

@@ -24,28 +24,39 @@ Defined in `index.css` under `@theme`, usable as Tailwind utilities
 | `--color-brand-light` | `#FFFFFF` | Page ground. |
 | `--color-brand-accent` | `#F5F5F5` | Light neutral fills. |
 | `--font-sans` | `'DM Sans', 'Inter', sans-serif` | Everything. Loaded in `index.html`. |
-| `--font-serif` | `'Instrument Serif', serif` | Available, currently unused — reserve for editorial accents. |
+| `--font-serif` | `'Instrument Serif', serif` | CaptionHype pages only. |
 | `--radius-lg/xl/2xl/3xl` | all `8px` | **Every radius token is 8px on purpose.** The brand reads as square-ish; do not reintroduce large pill radii on cards or sections. Small controls (dots, avatars) may still be `rounded-full`. |
 
-### Neutrals
+### Light and dark
 
-Tailwind's stock `neutral` scale is the greyscale. Conventional roles:
+The whole site has a light (default) and dark theme, switched from the navbar.
+`components/ThemeContext.tsx` owns it: a `dark` class on `<html>`, saved in
+`localStorage`, and applied before first paint by the inline script in `index.html`.
 
-- `text-neutral-900` — headings, primary text
-- `text-neutral-600` / `text-neutral-500` — body copy, descriptions
-- `text-neutral-400` — eyebrows, hover-revealed micro-labels, muted state
-- `text-neutral-300` — "unrevealed" text in the scroll-reveal statement
-- `border-neutral-100` — hairlines and section dividers
-- `bg-black` / `bg-[#1A1A1A]` — dark sections and dark cards (Works section)
+Use the **semantic colour tokens** for anything that should follow the theme. Light values
+are in `@theme`, dark values in the `.dark` block of `index.css`. Do not use raw
+`neutral-*`, `bg-white` or `text-black` on themed surfaces.
 
-### Surfaces
-
-| Surface | Value | Where |
+| Token | Light | Use |
 |---|---|---|
-| Page ground | `#FFFFFF` | Body default |
-| Warm off-white | `#FAFAF8` | Hero + statement section — lets white cards read as raised |
-| Cool off-white | `#FAFAFA` | Services / Approach sections |
-| Dark | `#000000`, cards `#1A1A1A` | Works section, footer |
+| `ground` | `#FFFFFF` | Page ground |
+| `ground-warm` | `#FAFAF8` | Hero, statement, Works. Lets white cards read as raised |
+| `ground-cool` | `#FAFAFA` | Services, Approach, FAQ, form fields |
+| `surface` | `#FFFFFF` | Cards |
+| `surface-muted` / `surface-strong` | `#F5F5F5` / `#E5E5E5` | Image placeholders, quiet buttons / their hover |
+| `line-faint` / `line` / `line-strong` | `#FAFAFA` / `#F5F5F5` / `#E5E5E5` | Dividers, field borders |
+| `ink` | `#171717` | Headings, primary text |
+| `ink-body` / `ink-soft` | `#525252` / `#737373` | Body copy, descriptions |
+| `ink-muted` | `#A3A3A3` | Eyebrows, micro-labels, muted state |
+| `ink-faint` | `#D4D4D4` | Unrevealed statement text, rail dots |
+| `inverse` / `inverse-hover` / `on-inverse` | `#171717` / `#262626` / `#FFFFFF` | Primary button and its text |
+
+In dark mode, keep reading text at 7:1 contrast or better; `ink-faint` is for large or
+decorative text only.
+
+Stay dark in both themes, so they use fixed colours: the footer, the final CTA, About's
+closing section, and text over photos. **CaptionHype pages never follow the theme**; `Layout.tsx`
+pins them to light.
 
 ### Colours that are NOT the brand palette
 
@@ -67,10 +78,11 @@ Tailwind's stock `neutral` scale is the greyscale. Conventional roles:
   display size with default tracking.
 - **Section headings**: 40–60px, `font-bold`, `tracking-tight`.
 - **Statement / lead**: 32px, weight 500, leading 1.25, letter-spacing `-0.02em`.
-- **Body**: 15–16px, leading 1.7, `text-neutral-500`.
+- **Body**: 15–16px, leading 1.7, `text-ink-soft`.
+- **No italic or serif accent words in titles.** One typeface, one colour per heading.
 - **Buttons**: 13px, weight 500 — small, not shouty.
-- **Eyebrows**: 10px, `font-bold`, `uppercase`, `tracking-[0.3em]`, `text-neutral-400`.
-- **Micro-labels** (card hover text): 12px, `text-neutral-400`.
+- **Eyebrows**: 10px, `font-bold`, `uppercase`, `tracking-[0.3em]`, `text-ink-muted`.
+- **Micro-labels** (card hover text): 12px, `text-ink-muted`.
 
 ---
 
@@ -82,8 +94,8 @@ the component's `px-6` while a larger one (`px-8`) wins. For compact buttons, us
 `Link`/`a` with explicit classes instead of fighting the component — that is what the hero
 does.
 
-Primary button: `bg-neutral-900 text-white`, hover `bg-neutral-800`.
-Ghost button: transparent, `text-neutral-900`, hover `bg-white`, trailing
+Primary button: `bg-inverse text-on-inverse`, hover `bg-inverse-hover`.
+Ghost button: transparent, `text-ink`, hover `bg-surface`, trailing
 `ArrowRight` that slides right on hover.
 
 **Icons.** `lucide-react`, typically 14–24px.
@@ -92,7 +104,7 @@ Ghost button: transparent, `text-neutral-900`, hover `bg-white`, trailing
 `IntersectionObserver` in `index.html` adds `.active`. Styles are in `index.css`.
 
 **Word-by-word statement.** `components/ScrollRevealText.tsx` — words darken from
-`neutral-300` to `neutral-900` as the block crosses the viewport. Honours
+`ink-faint` to `ink` as the block crosses the viewport. Honours
 `prefers-reduced-motion` (renders fully dark) and keeps the sentence readable to screen
 readers via an `sr-only` span with the visual words `aria-hidden`.
 
@@ -108,10 +120,28 @@ eleken.co, rebuilt in HyperlandHQ's palette:
 
 1. Centred column, max-width ~660px, 20px stack gap, on `#FAFAF8`.
 2. H1 → sub-paragraph → two buttons → single-line trust statement with a green dot.
-3. Full-bleed card grid directly beneath: 6px gap, white cards, 175px tall, radius 8.
-   Each card shows a wordmark with a green dot; the sector label (above) and engagement
-   label (below) fade in on hover only.
+3. Full-width text strip ("Engineering precision", "Technical accuracy") directly beneath.
 4. Statement section: `ScrollRevealText`, ~580px centred, same `#FAFAF8` ground.
+
+---
+
+## Works ring
+
+`components/works/` is the pinned section on the homepage: product prints on a 3D rail,
+drawn in plain WebGL2 with no libraries.
+
+**To add a product**, put a WebP screenshot (about 1600px wide) in `public/images` and add an
+entry to `data/works.ts`. Ring size, scroll length and the counter follow.
+`print` sets its shape on the ring, `focus` chooses what survives cropping, and `direct` makes a
+click follow the link at once instead of opening the project view ("Your product" does this).
+
+- `WorksSection.tsx` owns layout, text and scroll. **Page scroll is the source of truth** for
+  which print is in front; drag, buttons and keys finish by moving the scroll to match.
+- `ringEngine.ts` owns motion and drawing. It loads only near the section and draws only while
+  something moves. Keep it that way: at rest it must schedule no frames.
+- `WorksGrid.tsx` is the plain version: prerendered HTML, reduced motion, no WebGL2.
+- An `overflow: hidden` on any ancestor breaks the pinning. Use `overflow-x-clip`.
+- Custom variants: `wide:` (wider than tall) and `short:` (phones held sideways).
 
 ---
 
@@ -128,10 +158,9 @@ Avoid hype adjectives, exclamation marks, and generic agency filler.
 
 - **There are no client logo assets in `public/images`** — everything there is a product
   screenshot or a team photo. Do not fabricate client logos, testimonials, review counts,
-  or partner marks to fill a layout. The hero card grid deliberately shows HyperlandHQ's
+  or partner marks to fill a layout. The Works ring deliberately shows HyperlandHQ's
   own shipped products (CaptionHype, Caselify, EazySales, Jotta Note, CareFusion) plus a
-  "Your product" CTA card. If real client logos arrive later, the card renderer takes a
-  data array — swapping a wordmark for an `<img>` is a data edit, not a layout change.
+  "Your product" card that links to the contact form.
 - "Trusted by 20+ companies" is the sanctioned trust claim. Do not inflate it or invent
   new metrics (star ratings, NPS, revenue figures) that aren't supplied by the team.
 
@@ -142,7 +171,8 @@ Avoid hype adjectives, exclamation marks, and generic agency filler.
 | CaptionHype | `/works/caption-hype` (internal page) |
 | Caselify | https://caselify.com/ |
 | EazySales | https://eazysales.online/ |
-| Jotta Note | Chrome Web Store (`jottaNoteLink` in `pages/Home.tsx`) |
+| CareFusion | https://carefusion.health/ |
+| Jotta Note | Chrome Web Store (link in `data/works.ts`) |
 | Contact | support@hyperlandhq.com |
 
 ---
