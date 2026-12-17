@@ -180,9 +180,18 @@ html {
   to { opacity: 0; }
 }
 
+/* Hero backdrop (components/HeroPrompt.tsx): a slow terminal cursor, soft at each end.
+   Hidden until the `>` has drawn in. */
+.hero-cursor { animation: hero-cursor 2.4s ease-in-out 0.6s infinite backwards; }
+
+@keyframes hero-cursor {
+  0%, 45%, 100% { opacity: 0; }
+  55%, 90% { opacity: 1; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .art-draw, .art-grow-x, .art-grow-y { transition: none; }
-  .group:hover .art-cursor { animation: none; }
+  .group:hover .art-cursor, .hero-cursor { animation: none; }
 }
 
 .page-enter {

@@ -127,7 +127,9 @@ const Footer: React.FC = () => {
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex flex-col md:flex-row justify-between items-start mb-12 md:mb-20 space-y-8 md:space-y-0 md:space-y-0">
           <div>
-            <Logo className="text-white mb-4" />
+            <Link to="/" className="inline-flex mb-4" aria-label="HyperlandHQ home">
+              <Logo className="text-white" />
+            </Link>
             <p className="text-neutral-300 text-sm max-w-xs leading-relaxed">
               HyperlandHQ is a product-focused software studio and consultancy helping companies design, build, and scale dependable digital products.
             </p>

@@ -2,6 +2,7 @@ import React from "react";
 import { ArrowRight, Minus, Plus } from "lucide-react";
 import { Link } from "react-router-dom";
 import { DecodeText } from "../components/DecodeText";
+import { HeroPrompt } from "../components/HeroPrompt";
 import { ScrollRevealText } from "../components/ScrollRevealText";
 import { SEO, SITE_URL } from "../components/SEO";
 import { ServiceArt, type ServiceArtName } from "../components/ServiceArt";
@@ -117,36 +118,36 @@ const Home: React.FC = () => {
         jsonLd={jsonLd}
       />
       {/* Hero Section */}
-      <section className="bg-ground-warm pt-32 pb-20 md:pt-40 md:pb-28 px-1.5">
-        <div className="max-w-165 mx-auto px-5 flex flex-col items-center text-center gap-5 reveal">
+      <section className="relative overflow-hidden bg-ground-warm pt-32 pb-20 md:pt-44 md:pb-32 px-1.5">
+        <div className="relative isolate max-w-165 mx-auto px-5 flex flex-col items-center text-center gap-5 reveal">
+          <HeroPrompt />
           <h1 className="text-[34px] md:text-[52px] font-medium leading-[1.1] tracking-[-0.03em] text-ink text-balance">
             <DecodeText text="We build standout software products—and help you ship yours." />
           </h1>
-          <p className="text-[15px] md:text-base leading-[1.7] text-ink-soft max-w-150">
-            HyperlandHQ is a product-focused studio and software consultancy. From launching our own tools in legal
-            tech, commerce, and productivity to advising and engineering custom software for growing teams, we turn
-            complex ideas into fast, reliable products people actually use.
+          <p className="text-[15px] md:text-base leading-[1.7] text-ink-soft max-w-110 text-balance">
+            A product studio and software consultancy.
+            <br className="hidden md:block" /> We design, build and run software people actually use.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center gap-3 mt-2">
             <WorkLink
               link={bookingLink}
-              className="inline-flex items-center justify-center bg-inverse text-on-inverse px-5 py-2.5 rounded-lg font-medium hover:bg-inverse-hover transition-colors text-[13px] whitespace-nowrap"
+              className="inline-flex items-center justify-center bg-primary text-white px-5 py-2.5 rounded-lg font-medium hover:bg-primary-hover transition-colors text-[13px] whitespace-nowrap"
             >
-              Book a Consultancy Call
+              Book a Call
             </WorkLink>
             <Link
               to="/works"
               className="group inline-flex items-center justify-center gap-2 text-ink px-5 py-2.5 rounded-lg font-medium hover:bg-surface transition-colors text-[13px] whitespace-nowrap"
             >
-              Explore Our Products
+              See Our Products
               <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
           </div>
 
-          <p className="text-[13px] leading-6.5 text-ink-soft mt-2 text-balance">
+          <p className="text-[13px] leading-6.5 text-ink-soft mt-2">
             <span className="inline-block w-1.5 h-1.5 rounded-full bg-primary align-middle mr-2" />
-            Trusted by 20+ teams across legal tech, commerce, health tech, and productivity.
+            Trusted by 20+ teams
           </p>
         </div>
       </section>

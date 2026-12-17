@@ -16,18 +16,24 @@ import NotFound from './pages/NotFound';
 
 // Scroll to top and trigger page animation
 const PageWrapper: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const { pathname, hash } = useLocation();
-  
-  // Before paint and instant: the site-wide smooth scrolling would otherwise glide
-  // through the new page and leave the navbar in its scrolled state.
+  const { pathname, hash, key } = useLocation();
+  const shownPath = React.useRef<string | null>(null);
+
+  // A new page starts at the top before paint and instantly: the site-wide smooth scrolling
+  // would otherwise glide through it and leave the navbar in its scrolled state. A link to the
+  // page already showing (the logo or "Home" on the homepage) changes only `key`, and glides.
   React.useLayoutEffect(() => {
+    const samePage = shownPath.current === pathname;
+    shownPath.current = pathname;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const behavior = samePage && !reduceMotion ? 'smooth' : 'instant';
     const anchor = hash && document.getElementById(hash.slice(1));
     if (anchor) {
-      anchor.scrollIntoView({ behavior: 'instant' });
+      anchor.scrollIntoView({ behavior });
     } else if (!hash) {
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      window.scrollTo({ top: 0, behavior });
     }
-  }, [pathname, hash]);
+  }, [pathname, hash, key]);
 
   return (
     <div key={pathname} className="page-enter">

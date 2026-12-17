@@ -98,7 +98,8 @@ the component's `px-6` while a larger one (`px-8`) wins. For compact buttons, us
 `Link`/`a` with explicit classes instead of fighting the component — that is what the hero
 does.
 
-Primary button: `bg-inverse text-on-inverse`, hover `bg-inverse-hover`.
+Primary button: `bg-inverse text-on-inverse`, hover `bg-inverse-hover`. The "Book a … Call" buttons in the hero
+and closing CTA are `bg-primary text-white`, hover `bg-primary-hover`.
 Ghost button: transparent, `text-ink`, hover `bg-surface`, trailing
 `ArrowRight` that slides right on hover.
 
@@ -116,6 +117,9 @@ copy-paste read the text once.
 glyphs once on arrival. The real text always stays in the page and sets the layout. Off under
 `prefers-reduced-motion`.
 
+**Hero prompt.** `components/HeroPrompt.tsx`: the logo's `>_`, large and faint in `primary`, centred
+behind the homepage hero text. The `>` draws in once, then the cursor appears and blinks slowly. Still under `prefers-reduced-motion`.
+
 **Service drawings.** `components/ServiceArt.tsx`: one small line drawing per capability on a quiet
 `tint-*` ground. They draw in once with the card, then rest. Keep the tints to these panels.
 
@@ -130,12 +134,13 @@ The hero (`pages/Home.tsx`) follows a centred, editorial structure adapted from
 eleken.co, rebuilt in HyperlandHQ's palette:
 
 1. Centred column, max-width ~660px, 20px stack gap, on `#FAFAF8`.
-2. H1 → sub-paragraph → two buttons → trust statement with a green dot (one line on desktop).
+2. H1 → sub-paragraph → two buttons → trust statement with a green dot. Keep the paragraph to two short
+   sentences and don't list industries here; Featured works shows them.
 3. Full-width text strip ("Product studio", "Software consultancy", "Built to scale") directly beneath.
 4. Statement section: one `ScrollRevealText` running through a heading and two paragraphs, ~580px centred, same
    `#FAFAF8` ground.
 
-The "Book a … Call" buttons use `bookingLink` from `data/site.ts`. Set `BOOKING_URL` there to point
+The call buttons use `bookingLink` from `data/site.ts`. Set `BOOKING_URL` there to point
 them at a scheduling page; while it is empty they go to the contact form.
 
 ---
@@ -150,6 +155,7 @@ entry to `data/works.ts`. Ring size, scroll length and the counter follow.
 `print` sets its shape on the ring, `focus` chooses what survives cropping, and `direct` makes a
 click follow the link at once instead of opening the project view ("Your product" does this).
 
+- `--step` in `WorksSection.tsx` is the scrolling between two prints. Lower turns the ring faster.
 - `WorksSection.tsx` owns layout, text and scroll. **Page scroll is the source of truth** for
   which print is in front; drag, buttons and keys finish by moving the scroll to match.
 - `ringEngine.ts` owns motion and drawing. It loads only near the section and draws only while

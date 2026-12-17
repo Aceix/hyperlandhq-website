@@ -342,7 +342,8 @@ const WorksRing: React.FC<{ onUnavailable: () => void }> = ({ onUnavailable }) =
     <section
       ref={track}
       id="works"
-      className="relative bg-ground-warm [--step:40svh] md:[--step:50svh]"
+      className="relative bg-ground-warm [--step:32svh] md:[--step:40svh]"
+      // --step is the scrolling it takes to turn from one print to the next.
       // Tallest viewport plus the travel, so the section's own height never changes
       // with the toolbars and nothing below it shifts.
       style={{ height: `calc(100lvh + ${LAST} * var(--step))` }}
