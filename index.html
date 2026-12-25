@@ -4,14 +4,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- SEO: scripts/prerender.tsx puts each route's title, meta and canonical tags here (see components/SEO.tsx) -->
+  <!-- SEO: scripts/prerender.ts puts each route's title, meta and canonical tags here (see components/SEO.vue) -->
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="icon" type="image/png" sizes="96x96" href="/images/icons/icon-96.png" />
   <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png" />
   <link rel="manifest" href="/manifest.json" />
   <meta name="theme-color" content="#148B3B" />
-  <!-- Apply the saved theme before first paint (components/ThemeContext.tsx owns it after that) -->
+  <!-- Apply the saved theme before first paint (components/theme.ts owns it after that) -->
   <script>
     try {
       if (localStorage.getItem('theme') === 'dark') {
@@ -55,9 +55,9 @@
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NZK8QQPG" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
 
-  <div id="root"></div>
+  <div id="app"></div>
 
-  <script type="module" src="/index.tsx"></script>
+  <script type="module" src="/main.ts"></script>
   <script>
     const observerOptions = {
       threshold: 0.1,

@@ -1,10 +1,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { renderToString } from 'react-dom/server';
-import { StaticRouter } from 'react-router-dom';
-import { HelmetProvider } from 'react-helmet-async';
-import App from '../App';
+import { createSSRApp } from 'vue';
+import { renderToString } from 'vue/server-renderer';
+import { createMemoryHistory } from 'vue-router';
+import { createHead, renderSSRHead } from '@unhead/vue/server';
+import App from '../App.vue';
+import { createAppRouter } from '../router';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const distDir = path.resolve(__dirname, '../dist');
@@ -22,7 +24,7 @@ const routes = [
 ];
 
 const SEO_PLACEHOLDER = /<!-- SEO:.*?-->/s;
-const ROOT = '<div id="root"></div>';
+const APP_ROOT = '<div id="app"></div>';
 
 /** Tags every page needs in <head>, exactly once, for link previews and search. */
 const REQUIRED_TAGS = {
@@ -36,18 +38,9 @@ const REQUIRED_TAGS = {
   'twitter:card': /<meta[^>]* name="twitter:card"/g,
 };
 
-/**
- * React 19 writes <title>, <meta> and <link> at the very start of its output when
- * the tree has no <head>. Link preview crawlers ignore them there, so split them
- * off. `data-prerendered` lets index.tsx remove them once React takes over.
- */
-const splitHeadTags = (markup: string) => {
-  const [headTags] = markup.match(/^(?:<title[^>]*>[^<]*<\/title>|<(?:meta|link)\b[^>]*>)*/)!;
-  return {
-    head: headTags.replace(/<(title|meta|link)\b/g, '\n  <$1 data-prerendered').trim(),
-    body: markup.slice(headTags.length),
-  };
-};
+/** Mark SSR head tags with `data-prerendered` so main.ts removes them once Vue takes over. */
+const markPrerendered = (headTags: string) =>
+  headTags.replace(/<(title|meta|link|script)\b/g, '\n  <$1 data-prerendered').trim();
 
 const assertHeadTags = (route: string, html: string) => {
   const [head, body] = html.split('</head>');
@@ -65,25 +58,29 @@ const assertHeadTags = (route: string, html: string) => {
 };
 
 const template = fs.readFileSync(path.join(distDir, 'index.html'), 'utf-8');
-if (!SEO_PLACEHOLDER.test(template) || !template.includes(ROOT)) {
-  throw new Error('index.html is missing the SEO comment or the empty #root element');
+if (!SEO_PLACEHOLDER.test(template) || !template.includes(APP_ROOT)) {
+  throw new Error('index.html is missing the SEO comment or the empty #app element');
 }
 
 for (const route of routes) {
-  const { head, body } = splitHeadTags(
-    renderToString(
-      <HelmetProvider>
-        <StaticRouter location={route}>
-          <App />
-        </StaticRouter>
-      </HelmetProvider>
-    )
-  );
+  const app = createSSRApp(App);
+  const head = createHead();
+  const router = createAppRouter(createMemoryHistory());
+
+  app.use(head);
+  app.use(router);
+
+  await router.push(route);
+  await router.isReady();
+
+  const body = await renderToString(app);
+  const { headTags } = renderSSRHead(head);
+  const markedHead = markPrerendered(headTags);
 
   // Replacer functions: `$` in page text must not be read as a pattern.
   const html = template
-    .replace(SEO_PLACEHOLDER, () => head)
-    .replace(ROOT, () => `<div id="root">${body}</div>`);
+    .replace(SEO_PLACEHOLDER, () => markedHead)
+    .replace(APP_ROOT, () => `<div id="app">${body}</div>`);
   assertHeadTags(route, html);
 
   const outDir = path.join(distDir, route);

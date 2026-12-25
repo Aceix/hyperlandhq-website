@@ -104,7 +104,7 @@ body {
 }
 
 /* Theme change: the new theme spreads as a circle from the toggle
-   (components/ThemeContext.tsx animates the clip-path). */
+   (components/theme.ts animates the clip-path). */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
@@ -154,7 +154,7 @@ html {
 .stagger-3 { transition-delay: 0.3s; }
 .stagger-4 { transition-delay: 0.4s; }
 
-/* Service card drawings (components/ServiceArt.tsx): draw in once with the card, then rest. */
+/* Service card drawings (components/ServiceArt.vue): draw in once with the card, then rest. */
 .art-draw {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
@@ -180,7 +180,7 @@ html {
   to { opacity: 0; }
 }
 
-/* Hero backdrop (components/HeroPrompt.tsx): a slow terminal cursor, soft at each end.
+/* Hero backdrop (components/HeroPrompt.vue): a slow terminal cursor, soft at each end.
    Hidden until the `>` has drawn in. */
 .hero-cursor { animation: hero-cursor 2.4s ease-in-out 0.6s infinite backwards; }
 
