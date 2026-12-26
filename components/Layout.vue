@@ -14,6 +14,7 @@ const scrolled = ref(false);
 const navItems = [
   { name: 'Home', path: '/' },
   { name: 'Works', path: '/works' },
+  { name: 'Fluorine', path: '/fluorine' },
   { name: 'About', path: '/about' },
   { name: 'Contact', path: '/contact' },
 ];
@@ -75,7 +76,7 @@ watch(
           </RouterLink>
 
           <!-- Desktop Nav -->
-          <div class="hidden md:flex items-center space-x-10 absolute left-1/2 -translate-x-1/2">
+          <div class="hidden md:flex items-center space-x-7 lg:space-x-10 absolute left-1/2 -translate-x-1/2">
             <RouterLink
               v-for="item in navItems"
               :key="item.name"
@@ -164,6 +165,7 @@ watch(
               <span class="text-xs font-bold text-neutral-400 uppercase tracking-widest">Company</span>
               <RouterLink to="/" class="text-sm text-neutral-200 hover:text-white transition-colors">Home</RouterLink>
               <RouterLink to="/works" class="text-sm text-neutral-200 hover:text-white transition-colors">Works</RouterLink>
+              <RouterLink to="/fluorine" class="text-sm text-neutral-200 hover:text-white transition-colors">Project Fluorine</RouterLink>
               <RouterLink to="/about" class="text-sm text-neutral-200 hover:text-white transition-colors">About</RouterLink>
               <RouterLink to="/contact" class="text-sm text-neutral-200 hover:text-white transition-colors">Contact</RouterLink>
             </div>

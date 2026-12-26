@@ -1,8 +1,15 @@
 <script setup lang="ts">
-import { reactive } from 'vue';
+import { computed, reactive, watch } from 'vue';
+import { useRoute } from 'vue-router';
 import { ChevronDown } from 'lucide-vue-next';
 import Button from '../components/Button.vue';
+import FluorineTile from '../components/FluorineTile.vue';
 import SEO from '../components/SEO.vue';
+import { FLUORINE_SERVICE_VALUE } from '../data/fluorine';
+
+const route = useRoute();
+const isFluorineQuery = (value: unknown) =>
+  (Array.isArray(value) ? value[0] : value) === 'fluorine';
 
 const formData = reactive({
   name: '',
@@ -10,13 +17,25 @@ const formData = reactive({
   industry: '',
   companySize: '',
   budget: '',
-  service: '',
+  service: isFluorineQuery(route.query.project) ? FLUORINE_SERVICE_VALUE : '',
   details: '',
   referral: '',
 });
 
+watch(
+  () => route.query.project,
+  (project) => {
+    if (isFluorineQuery(project)) {
+      formData.service = FLUORINE_SERVICE_VALUE;
+    }
+  },
+);
+
+const isFluorine = computed(() => formData.service === FLUORINE_SERVICE_VALUE);
+
 const handleSubmit = () => {
-  const subject = encodeURIComponent(`Business Inquiry from ${formData.name}`);
+  const subjectPrefix = isFluorine.value ? 'Project Fluorine Request from' : 'Business Inquiry from';
+  const subject = encodeURIComponent(`${subjectPrefix} ${formData.name}`);
   const body = encodeURIComponent(
     `Name: ${formData.name}\n` +
       `Email: ${formData.email}\n` +
@@ -60,6 +79,16 @@ const handleSubmit = () => {
         <!-- Right Column: Interaction Form -->
         <div class="lg:col-span-7 reveal stagger-1">
           <form id="form" class="space-y-6 scroll-mt-32 md:scroll-mt-40" @submit.prevent="handleSubmit">
+            <div
+              v-if="isFluorine"
+              class="flex items-center gap-3.5 rounded-lg bg-ground-cool border border-line-strong px-4 py-3 text-xs text-ink-body"
+            >
+              <FluorineTile size="sm" :show-details="false" />
+              <p class="leading-relaxed">
+                <strong class="font-bold text-ink">Project Fluorine selected.</strong>
+                Share the website, app, or proof of concept you have in mind in the project details below.
+              </p>
+            </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div class="relative group">
                 <input
@@ -136,6 +165,7 @@ const handleSubmit = () => {
               >
                 <option value="" disabled>What service are you interested in?*</option>
                 <option value="Software consultancy">Software consultancy</option>
+                <option :value="FLUORINE_SERVICE_VALUE">Project Fluorine (Prototype / PoC)</option>
                 <option value="Full Product">Full Product</option>
                 <option value="MVP Build">MVP Build</option>
                 <option value="Brand Design/UI/UX">Brand Design/UI/UX</option>
