@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && vite-node scripts/prerender.ts",
+    "build": "vite build && vite-node --options.transformMode.ssr='\\.vue$' scripts/prerender.ts",
     "preview": "vite preview",
     "typecheck": "vue-tsc --noEmit"
   },
