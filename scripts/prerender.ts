@@ -14,6 +14,7 @@ const distDir = path.resolve(__dirname, '../dist');
 const routes = [
   '/',
   '/works',
+  '/fluorine',
   '/about',
   '/contact',
   '/privacy',

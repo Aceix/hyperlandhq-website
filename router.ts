@@ -1,6 +1,7 @@
 import { createRouter, START_LOCATION, type RouterHistory, type RouteRecordRaw } from 'vue-router';
 import Home from './pages/Home.vue';
 import Products from './pages/Products.vue';
+import Fluorine from './pages/Fluorine.vue';
 import About from './pages/About.vue';
 import Contact from './pages/Contact.vue';
 import Privacy from './pages/Privacy.vue';
@@ -13,6 +14,7 @@ import NotFound from './pages/NotFound.vue';
 export const routes: RouteRecordRaw[] = [
   { path: '/', component: Home },
   { path: '/works', component: Products },
+  { path: '/fluorine', component: Fluorine },
   { path: '/about', component: About },
   { path: '/contact', component: Contact },
   { path: '/privacy', component: Privacy },

@@ -2,6 +2,8 @@
 import { ArrowRight, Minus, Plus } from 'lucide-vue-next';
 import { RouterLink } from 'vue-router';
 import DecodeText from '../components/DecodeText.vue';
+import FluorineBondArt from '../components/FluorineBondArt.vue';
+import FluorineTile from '../components/FluorineTile.vue';
 import HeroPrompt from '../components/HeroPrompt.vue';
 import ScrollRevealText from '../components/ScrollRevealText.vue';
 import SEO from '../components/SEO.vue';
@@ -10,7 +12,10 @@ import ServiceArt from '../components/ServiceArt.vue';
 import type { ServiceArtName } from '../components/serviceArt';
 import WorkLink from '../components/works/WorkLink.vue';
 import WorksSection from '../components/works/WorksSection.vue';
+import { FLUORINE_REQUEST_LINK, fluorineProjects } from '../data/fluorine';
 import { bookingLink, SITE_DESCRIPTION } from '../data/site';
+
+const latestFluorine = fluorineProjects[0];
 
 const marquee = ['PRODUCT STUDIO', 'SOFTWARE CONSULTANCY', 'BUILT TO SCALE'];
 
@@ -223,6 +228,63 @@ const statementBlocks = [
                 {{ service.number }} / {{ service.category }}
               </span>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Project Fluorine Teaser Section -->
+    <section class="bg-ground-warm py-24 px-6 border-t border-line">
+      <div class="max-w-7xl mx-auto bg-surface border border-line rounded-lg p-8 md:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center reveal">
+        <div class="lg:col-span-8 flex flex-col items-start">
+          <span class="text-[10px] font-bold text-primary dark:text-green-500 uppercase tracking-[0.3em] mb-4 block">
+            Project Fluorine &middot; Pro-Bono Prototypes
+          </span>
+          <h2 class="text-3xl md:text-4xl font-bold text-ink tracking-tight mb-4 text-balance">
+            Bonding with strangers through working software.
+          </h2>
+          <p class="text-[15px] text-ink-soft leading-[1.7] max-w-2xl mb-8">
+            Named after the most reactive element, Project Fluorine is our open initiative building free websites,
+            apps, and software proofs of concept for selected individuals and businesses.
+          </p>
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <RouterLink
+              to="/fluorine"
+              class="inline-flex items-center justify-center bg-inverse text-on-inverse px-5 py-2.5 rounded-lg text-[13px] font-medium hover:bg-inverse-hover transition-colors whitespace-nowrap"
+            >
+              Explore Project Fluorine
+            </RouterLink>
+            <RouterLink
+              :to="FLUORINE_REQUEST_LINK"
+              class="group inline-flex items-center justify-center gap-2 text-ink px-5 py-2.5 rounded-lg text-[13px] font-medium hover:bg-surface-muted transition-colors whitespace-nowrap"
+            >
+              Request a Prototype
+              <ArrowRight :size="15" class="transition-transform duration-300 group-hover:translate-x-1" />
+            </RouterLink>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4">
+          <div class="bg-tint-sage border border-line rounded-lg p-6 relative overflow-hidden flex flex-col justify-between min-h-52">
+            <div class="pointer-events-none absolute inset-0 opacity-70" aria-hidden="true">
+              <FluorineBondArt variant="card" />
+            </div>
+            <div class="relative z-10">
+              <FluorineTile size="md" />
+            </div>
+            <RouterLink
+              v-if="latestFluorine"
+              to="/fluorine#projects"
+              class="relative z-10 mt-6 inline-flex items-center justify-between gap-3 rounded-lg bg-surface/90 backdrop-blur-xs border border-line-strong px-3.5 py-2 text-xs font-medium text-ink hover:border-primary/60 transition-colors"
+            >
+              <span class="inline-flex items-center gap-2 truncate">
+                <span class="w-1.5 h-1.5 rounded-full bg-primary shrink-0" aria-hidden="true" />
+                <span class="tabular-nums font-bold">{{ latestFluorine.code }}</span>
+                <span class="text-ink-muted">&middot;</span>
+                <span class="truncate">{{ latestFluorine.name }}</span>
+              </span>
+              <ArrowRight :size="13" class="shrink-0 text-ink-muted" aria-hidden="true" />
+            </RouterLink>
           </div>
         </div>
       </div>
